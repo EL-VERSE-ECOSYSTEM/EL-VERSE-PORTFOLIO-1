@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import elVerseLogo from "@/assets/el-verse-logo-new.png";
+import { getSeasonalLogo } from "@/lib/seasonalLogo";
 
 interface AnimatedLogoProps {
   className?: string;
@@ -7,6 +8,7 @@ interface AnimatedLogoProps {
 }
 
 const AnimatedLogo = ({ className = "", size = "md" }: AnimatedLogoProps) => {
+  const logo = getSeasonalLogo(elVerseLogo);
   const sizeClasses = {
     sm: "w-10 h-10",
     md: "w-16 h-16",
@@ -56,7 +58,7 @@ const AnimatedLogo = ({ className = "", size = "md" }: AnimatedLogoProps) => {
       >
         <motion.div className="rounded-full overflow-hidden bg-background w-full h-full flex items-center justify-center">
           <motion.img
-            src={elVerseLogo}
+            src={logo}
             alt="EL VERSE Logo"
             className={`${sizeClasses[size]} rounded-full object-cover aspect-square`}
             whileHover={{

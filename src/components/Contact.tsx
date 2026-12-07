@@ -7,7 +7,6 @@ import {
   Mail, 
   MapPin, 
   MessageCircle,
-  Twitter,
   Instagram,
   Github,
   Linkedin,
@@ -46,11 +45,11 @@ const Contact = () => {
 
   const socialLinks = [
     {
-      icon: Twitter,
-      platform: "Twitter",
-      handle: "@ElVerse27",
-      link: "https://twitter.com/ElVerse27",
-      color: "text-blue-400"
+      icon: ExternalLink,
+      platform: "X",
+      handle: "@EVE_Connect1",
+      link: "https://x.com/EVE_Connect1",
+      color: "text-foreground"
     },
     {
       icon: Instagram,

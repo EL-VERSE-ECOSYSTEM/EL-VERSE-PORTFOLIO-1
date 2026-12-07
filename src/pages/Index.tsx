@@ -25,19 +25,19 @@ const Index = () => {
   return (
     <div className="relative min-h-screen bg-background text-foreground selection:bg-primary/30">
       <SEO
-        title="EL VERSE ECOSYSTEM - Premier Tech Universe in West Africa | Software Development & Talent"
-        description="EL VERSE ECOSYSTEM 🚀 Premier Tech Universe in West Africa. From EL CODERS custom software & AI to ELITES Academy, EL SPACE Freelance, EL ACCESS Talent & NEXEL Labs."
+        title="EL VERSE Ecosystem | Software, AI & Tech Talent in West Africa"
+        description="EL VERSE builds software and digital products with teams across West Africa. Meet EL CODERS, ELITES, EL ACCESS, EL SPACE and NEXEL."
         canonicalUrl="https://el-verse-connect.vercel.app/"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "EL VERSE ECOSYSTEM",
           "url": "https://el-verse-connect.vercel.app/",
-          "logo": "https://el-verse-connect.vercel.app/og-image.png",
+          "logo": "https://el-verse-connect.vercel.app/favicon.png",
           "sameAs": [
-            "https://twitter.com/ElVerse27"
+            "https://x.com/EVE_Connect1"
           ],
-          "description": "Premier tech ecosystem in West Africa providing bespoke software engineering, tech academy bootcamps, and global talent placement."
+          "description": "EL VERSE builds software and digital products with teams across West Africa."
         }}
       />
       {/* Global Scroll Progress Bar */}

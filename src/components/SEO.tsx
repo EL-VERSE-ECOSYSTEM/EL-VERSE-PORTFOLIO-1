@@ -5,7 +5,7 @@ interface SEOProps {
   description: string;
   canonicalUrl: string;
   ogImage?: string;
-  jsonLd?: Record<string, any>;
+  jsonLd?: Record<string, unknown>;
 }
 
 const SEO: React.FC<SEOProps> = ({
@@ -48,10 +48,13 @@ const SEO: React.FC<SEOProps> = ({
     // OpenGraph Tags
     updateMeta("property", "og:title", title);
     updateMeta("property", "og:description", description);
+    updateMeta("property", "og:type", "website");
     updateMeta("property", "og:url", canonicalUrl);
     updateMeta("property", "og:image", ogImage);
+    updateMeta("property", "og:image:alt", title);
 
     // Twitter Tags
+    updateMeta("name", "twitter:card", "summary_large_image");
     updateMeta("name", "twitter:title", title);
     updateMeta("name", "twitter:description", description);
     updateMeta("name", "twitter:image", ogImage);

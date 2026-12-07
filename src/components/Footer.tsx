@@ -3,6 +3,7 @@ import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { Heart, Code2, Rocket } from "lucide-react";
 import elVerseLogo from "@/assets/el-verse-logo.png";
+import { getSeasonalLogo } from "@/lib/seasonalLogo";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
@@ -13,6 +14,7 @@ import { motion } from "framer-motion";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const logo = getSeasonalLogo(elVerseLogo);
 
   const [formState, setFormState] = React.useState({
     fullName: "",
@@ -91,7 +93,7 @@ const Footer = () => {
           <div className="space-y-8">
             <div className="flex items-center space-x-4 group">
               <div className="bg-primary/10 p-2 rounded-xl group-hover:rotate-12 transition-transform duration-500">
-                <img src={elVerseLogo} alt="EL VERSE" className="w-10 h-10 object-contain" />
+                <img src={logo} alt="EL VERSE" className="w-10 h-10 object-contain" />
               </div>
               <span className="text-3xl font-black tracking-tighter font-brand">EL VERSE ECOSYSTEM</span>
             </div>
@@ -151,7 +153,7 @@ const Footer = () => {
               {[
                 { label: "WhatsApp", val: "+234 806 190 8715", href: "https://wa.link/4cwtqf" },
                 { label: "Email", val: "elversetechnologies@gmail.com", href: "mailto:elversetechnologies@gmail.com" },
-                { label: "Twitter", val: "@ElVerse27", href: "https://twitter.com/ElVerse27" },
+                { label: "X", val: "@EVE_Connect1", href: "https://x.com/EVE_Connect1" },
                 { label: "Instagram", val: "el_verse1", href: "https://instagram.com/el_verse1" }
               ].map((item) => (
                 <li key={item.label}>

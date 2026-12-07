@@ -13,8 +13,10 @@ import {
 } from "lucide-react";
 import teamPhoto from "@/assets/team-photo.jpg";
 import elVerseLogo from "@/assets/el-verse-logo.png";
+import { getSeasonalLogo } from "@/lib/seasonalLogo";
 
 const About = () => {
+  const logo = getSeasonalLogo(elVerseLogo);
   return (
     <section id="about" className="py-32 relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
@@ -171,7 +173,7 @@ const About = () => {
                     <div className="absolute inset-0 bg-gradient-primary blur-2xl opacity-50 rounded-full scale-110" />
                     <div className="relative z-10 w-full h-full rounded-[2.5rem] overflow-hidden border-2 border-primary/30 bg-background flex items-center justify-center p-5 shadow-2xl group-hover:scale-105 transition-transform duration-500">
                       <img
-                        src={elVerseLogo}
+                        src={logo}
                         alt="EL VERSE ECOSYSTEM Logo"
                         className="w-full h-full object-contain"
                       />
@@ -218,7 +220,7 @@ const About = () => {
                       <div className="absolute inset-0 bg-gradient-primary blur-xl opacity-30 rounded-full scale-105" />
                       <div className="relative z-10 w-full h-full rounded-[2rem] overflow-hidden border border-primary/20 bg-background flex items-center justify-center p-4 shadow-xl group-hover:rotate-6 transition-transform duration-500">
                         <img
-                          src={elVerseLogo}
+                          src={logo}
                           alt="EL VERSE ECOSYSTEM Logo"
                           className="w-full h-full object-contain"
                         />

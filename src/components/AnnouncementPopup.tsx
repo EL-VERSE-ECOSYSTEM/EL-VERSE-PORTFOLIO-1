@@ -1,86 +1,71 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { Rocket, PartyPopper } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
+import deRideCampaign from "@/assets/f1630199-3050-4ffd-8d48-18113cb0665b_1794927085562_3133731021609066201.webp";
 
 const AnnouncementPopup = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsOpen(true);
-    }, 2000); // Show after 2 seconds
-    return () => clearTimeout(timer);
+    const timer = window.setTimeout(() => setIsOpen(true), 2000);
+    return () => window.clearTimeout(timer);
   }, []);
 
-  const handleClose = () => {
-    setIsOpen(false);
-  };
-
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => {
-      if (!open) handleClose();
-    }}>
-      <DialogContent className="sm:max-w-md bg-card/95 backdrop-blur-2xl border-primary/20 shadow-2xl overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-primary opacity-5 pointer-events-none" />
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogContent className="sm:max-w-lg overflow-hidden border-border/70 bg-card p-0 shadow-2xl">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
+          className="relative"
+        >
+          <div className="relative aspect-[16/9] overflow-hidden bg-slate-950">
+            <img
+              src={deRideCampaign}
+              alt="DE RIDE APP campaign artwork"
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent" />
+            <div className="absolute bottom-4 left-5 flex items-center gap-2 text-white">
+              <Sparkles aria-hidden="true" className="h-4 w-4 text-teal-300" />
+              <span className="text-sm font-semibold">A season of new journeys</span>
+            </div>
+          </div>
 
-        <DialogHeader className="relative z-10">
-          <div className="flex justify-center mb-6">
-            <motion.div
-              initial={{ scale: 0, rotate: -45 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{ type: "spring", duration: 0.8 }}
-              className="w-20 h-20 rounded-3xl bg-gradient-primary p-0.5"
+          <div className="space-y-5 p-6 sm:p-8">
+            <DialogHeader className="space-y-3 text-left">
+              <Badge className="w-fit border-0 bg-primary/10 px-3 py-1 text-primary hover:bg-primary/10">
+                Christmas &amp; New Year campaign
+              </Badge>
+              <DialogTitle className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+                DE RIDE APP wants to know you.
+              </DialogTitle>
+              <DialogDescription className="text-base leading-relaxed">
+                Merry Christmas and a Happy New Year 2027. Follow our official X
+                account to meet DE RIDE APP and join the conversation.
+              </DialogDescription>
+            </DialogHeader>
+
+            <a
+              href="https://x.com/EVE_Connect1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-center font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
-              <div className="w-full h-full bg-card rounded-[inherit] flex items-center justify-center">
-                <Rocket className="w-10 h-10 text-primary" />
-              </div>
-            </motion.div>
+              Visit our official X account
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            </a>
           </div>
-
-          <div className="flex justify-center mb-4">
-            <Badge className="bg-primary/10 text-primary border-primary/20 px-4 py-1 font-black uppercase tracking-widest text-xs">
-              New Launch
-            </Badge>
-          </div>
-
-          <DialogTitle className="text-3xl font-black text-center tracking-tighter uppercase mb-2">
-            Successful Launch of <span className="bg-gradient-primary bg-clip-text text-transparent">ELITES</span>
-          </DialogTitle>
-
-          <DialogDescription className="text-center text-lg font-medium text-muted-foreground leading-relaxed">
-            BY EL VERSE ECOSYSTEM
-          </DialogDescription>
-        </DialogHeader>
-
-        <div className="relative z-10 mt-6 space-y-4">
-          <p className="text-center text-muted-foreground font-medium">
-            Join West Africa's premier tech academy and transform your career today.
-          </p>
-
-          <div className="flex items-center justify-center gap-2 text-primary font-bold">
-            <PartyPopper className="w-5 h-5" />
-            <span>Registration is now open!</span>
-            <PartyPopper className="w-5 h-5" />
-          </div>
-
-          <button
-            onClick={() => {
-              window.open("https://elites-onboarding.vercel.app/", "_blank");
-              handleClose();
-            }}
-            className="w-full h-14 bg-gradient-primary hover:opacity-90 transition-all duration-300 transform hover:scale-[1.02] active:scale-98 shadow-xl shadow-primary/20 font-black text-white rounded-xl uppercase tracking-widest text-sm"
-          >
-            Visit ELITES Academy
-          </button>
-        </div>
+        </motion.div>
       </DialogContent>
     </Dialog>
   );
