@@ -36,57 +36,57 @@ const EcosystemVisualizer = () => {
     {
       id: "elites",
       title: "1. ELITES",
-      subtitle: "Academy Onboarding",
-      desc: "Learn from top mentors in West Africa. Developers undergo intensive bootcamps and obtain recognized curriculum credentials.",
+      subtitle: "Technology training",
+      desc: "Build software skills through guided learning, practical work and mentor support.",
       icon: GraduationCap,
-      color: "from-green-600 to-emerald-500",
-      textColor: "text-green-400",
-      bgLight: "bg-green-500/10",
-      metrics: "100% Onboarding Success Rate"
+      color: "from-primary to-accent",
+      textColor: "text-primary",
+      bgLight: "bg-primary/10",
+      metrics: "Training and mentorship"
     },
     {
       id: "el_access",
       title: "2. EL ACCESS",
-      subtitle: "Paid Internships",
-      desc: "Transition smoothly into real-world workspace assignments. Placing elite learners directly into high-value paid intern roles.",
+      subtitle: "Internship pathways",
+      desc: "Connect with internship and early-career opportunities through the EL VERSE network.",
       icon: Users,
-      color: "from-purple-600 to-pink-500",
-      textColor: "text-purple-400",
-      bgLight: "bg-purple-500/10",
-      metrics: "70+ Active Placements"
+      color: "from-accent to-primary",
+      textColor: "text-accent",
+      bgLight: "bg-accent/10",
+      metrics: "Career experience"
     },
     {
       id: "el_space",
       title: "3. EL SPACE",
-      subtitle: "Freelance Universe",
-      desc: "Work independently on enterprise projects. Connect with global opportunities through our AI-powered matchmaking system.",
+      subtitle: "Freelance projects",
+      desc: "Find freelance work and collaborate with clients using your technology skills.",
       icon: Network,
-      color: "from-orange-600 to-yellow-500",
-      textColor: "text-orange-400",
-      bgLight: "bg-orange-500/10",
-      metrics: "$12K+ Median Freelancer Earnings"
+      color: "from-primary to-accent",
+      textColor: "text-primary",
+      bgLight: "bg-primary/10",
+      metrics: "Independent work"
     },
     {
       id: "el_coders",
       title: "4. EL CODERS",
       subtitle: "Full Development Hub",
-      desc: "Earn high-bracket income by engineering premium custom apps, web solutions, and commercial products for enterprise clients.",
+      desc: "Plan, design and build web, mobile and business software for clients.",
       icon: Code2,
-      color: "from-blue-600 to-cyan-500",
-      textColor: "text-blue-400",
-      bgLight: "bg-blue-500/10",
-      metrics: "50+ Enterprise MVPs Handled"
+      color: "from-accent to-primary",
+      textColor: "text-accent",
+      bgLight: "bg-accent/10",
+      metrics: "Product delivery"
     },
     {
       id: "nexel",
       title: "5. NEXEL",
-      subtitle: "Social Growth Hub",
-      desc: "Never stop networking. Collaborate on new technology stack expansions and social creator opportunities in Africa's tech hub.",
+      subtitle: "Research and community",
+      desc: "Explore AI research, product incubation and technology community projects.",
       icon: MessageSquare,
-      color: "from-indigo-600 to-blue-500",
-      textColor: "text-indigo-400",
-      bgLight: "bg-indigo-500/10",
-      metrics: "Launching August 2026"
+      color: "from-primary to-accent",
+      textColor: "text-primary",
+      bgLight: "bg-primary/10",
+      metrics: "Research initiatives"
     }
   ];
 
@@ -94,46 +94,43 @@ const EcosystemVisualizer = () => {
     {
       id: "el_coders",
       title: "1. EL CODERS",
-      subtitle: "Enterprise MVP Building",
-      desc: "Clients outline software goals. Our professional software powerhouse scopes, designs, and builds premium production solutions.",
+      subtitle: "Software product development",
+      desc: "Define product goals, then scope, design and build a software solution with EL CODERS.",
       icon: Code2,
-      color: "from-blue-600 to-cyan-500",
-      textColor: "text-blue-400",
-      bgLight: "bg-blue-500/10",
-      metrics: "70+ Dedicated Software Engineers"
+      color: "from-primary to-accent",
+      textColor: "text-primary",
+      bgLight: "bg-primary/10",
+      metrics: "Product development"
     },
     {
       id: "el_space",
       title: "2. EL SPACE",
-      subtitle: "Staff Augmentation",
-      desc: "Need immediate, validated developer scale-up? Hire vetted freelance specialists instantly via AI matching system.",
+      subtitle: "Freelance talent",
+      desc: "Connect with technology professionals for freelance projects and collaboration.",
       icon: Network,
-      color: "from-orange-600 to-yellow-500",
-      textColor: "text-orange-400",
-      bgLight: "bg-orange-500/10",
-      metrics: "24-Hour Average Matching Speed"
+      color: "from-accent to-primary",
+      textColor: "text-accent",
+      bgLight: "bg-accent/10",
+      metrics: "Project-based work"
     },
     {
       id: "nexel",
       title: "3. NEXEL",
-      subtitle: "Direct Outreach Hub",
-      desc: "Engage with custom developer micro-communities. Gain immediate client exposure and run hyper-targeted recruitment drives.",
+      subtitle: "Research and incubation",
+      desc: "Explore AI research and digital product incubation through NEXEL.",
       icon: MessageSquare,
-      color: "from-indigo-600 to-blue-500",
-      textColor: "text-indigo-400",
-      bgLight: "bg-indigo-500/10",
-      metrics: "Comprehensive Creator Economy Support"
+      color: "from-primary to-accent",
+      textColor: "text-primary",
+      bgLight: "bg-primary/10",
+      metrics: "Research initiatives"
     }
   ];
 
   const stepsToRender = activeTab === "talent" ? talentSteps : enterpriseSteps;
   const currentStepData = stepsToRender.find((s) => s.id === selectedStep) || stepsToRender[0];
 
-  // Auto fallback if step doesn't exist in current tab
   React.useEffect(() => {
-    if (!stepsToRender.some((s) => s.id === selectedStep)) {
-      setSelectedStep(stepsToRender[0].id);
-    }
+    setSelectedStep(activeTab === "talent" ? "elites" : "el_coders");
   }, [activeTab]);
 
   return (
@@ -147,10 +144,10 @@ const EcosystemVisualizer = () => {
             Unified Pipeline Visualizer
           </Badge>
           <h2 className="text-4xl md:text-6xl font-black mb-4 tracking-tighter uppercase font-display">
-            The <span className="bg-gradient-primary bg-clip-text text-transparent">Skills-To-Income</span> Pipeline
+            The <span className="bg-gradient-primary bg-clip-text text-transparent">Skills-to-Work</span> Pathway
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-medium">
-            Discover how our ecosystem arms interact to build a seamless experience. Toggle between our paths to trace your exact trajectory.
+            See how training and talent pathways connect with software delivery and freelance work. Choose a path to view each team’s role.
           </p>
         </div>
 

@@ -8,7 +8,6 @@ import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
 import React from "react";
-import { toast } from "sonner";
 
 import { motion } from "framer-motion";
 
@@ -22,66 +21,34 @@ const Footer = () => {
     phoneNumber: "",
     message: "",
   });
-  const [isSubmitting, setIsSubmitting] = React.useState(false);
-  const [isSent, setIsSent] = React.useState(false);
+  const [isSubmitted, setIsSubmitted] = React.useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormState({ ...formState, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
-
-    // Construct the mailto link as a fallback
-    const subject = encodeURIComponent(`New App Message Request from ${formState.fullName}`);
-    const body = encodeURIComponent(
-      `Full Name: ${formState.fullName}\n` +
-      `Email: ${formState.email}\n` +
-      `Phone: ${formState.phoneNumber}\n\n` +
-      `Message:\n${formState.message}`
-    );
-    const mailtoUrl = `mailto:elcoderssoftwares12@gmail.com?subject=${subject}&body=${body}`;
-
-    try {
-      // Attempt to send via API first
-      const response = await fetch('/api/send-email', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          ...formState,
-          to: "elcoderssoftwares12@gmail.com",
-          subject: `New App Message Request from ${formState.fullName}`
-        }),
-      });
-
-      if (response.ok) {
-        setIsSent(true);
-        toast.success("Message sent successfully!");
-        setFormState({ fullName: "", email: "", phoneNumber: "", message: "" });
-        setTimeout(() => setIsSent(false), 5000);
-      } else {
-        // If API fails, fallback to mailto
-        window.location.href = mailtoUrl;
-        setIsSent(true);
-        toast.success("Opening your email client...");
-        setFormState({ fullName: "", email: "", phoneNumber: "", message: "" });
-        setTimeout(() => setIsSent(false), 5000);
-      }
-    } catch (error) {
-      console.error(error);
-      // Fallback to mailto on network error
-      window.location.href = mailtoUrl;
-      setIsSent(true);
-      toast.success("Opening your email client...");
-      setFormState({ fullName: "", email: "", phoneNumber: "", message: "" });
-      setTimeout(() => setIsSent(false), 5000);
-    } finally {
-      setIsSubmitting(false);
-    }
+    setIsSubmitted(true);
   };
+
+  const logoUrl = new URL(logo, window.location.origin).href;
+  const requestDetails = [
+    "App request for EL VERSE ECOSYSTEM",
+    "",
+    `Full name: ${formState.fullName}`,
+    `Email: ${formState.email}`,
+    `Phone: ${formState.phoneNumber}`,
+    "",
+    "Request details:",
+    formState.message,
+    "",
+    `EL VERSE logo: ${logoUrl}`,
+  ].join("\n");
+  const whatsappUrl = `https://wa.me/2348061908715?text=${encodeURIComponent(requestDetails)}`;
+  const emailUrl = `mailto:elversetechnologies@gmail.com?subject=${encodeURIComponent(
+    `App request from ${formState.fullName}`
+  )}&body=${encodeURIComponent(requestDetails)}`;
 
   return (
     <footer className="relative bg-background/50 backdrop-blur-xl border-t border-primary/10 overflow-hidden">
@@ -177,42 +144,56 @@ const Footer = () => {
             >
               <div className="flex items-center gap-3 mb-8">
                 <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <Rocket className="w-5 h-5 text-primary" />
+                  <img src={logo} alt="EL VERSE logo" className="h-8 w-8 rounded-md object-contain" />
                 </div>
                 <h4 className="font-black text-xl tracking-tight uppercase">
                   App Request
                 </h4>
               </div>
 
-              {isSent ? (
+              {isSubmitted ? (
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="flex flex-col items-center justify-center space-y-6 py-12"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="space-y-5 py-4"
                 >
-                  <div className="w-20 h-20 bg-success/10 rounded-full flex items-center justify-center text-success relative">
-                    <motion.div
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      className="absolute inset-0 bg-success/20 rounded-full animate-ping"
-                    />
-                    <svg className="w-10 h-10 relative z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                    </svg>
+                  <p className="text-sm text-muted-foreground">
+                    Choose where to send your request. Your details and a link to the EL VERSE logo are included.
+                  </p>
+                  <div className="space-y-3">
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-h-12 w-full items-center justify-center rounded-xl bg-gradient-primary px-4 py-3 text-center text-sm font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                    >
+                      Send request on WhatsApp
+                    </a>
+                    <a
+                      href={emailUrl}
+                      className="flex min-h-12 w-full items-center justify-center rounded-xl border border-primary/30 px-4 py-3 text-center text-sm font-bold text-foreground transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                    >
+                      Send request by email
+                    </a>
                   </div>
-                  <div className="text-center">
-                    <p className="font-black text-xl mb-2 text-success uppercase">Mission Successful</p>
-                    <p className="text-sm font-medium text-muted-foreground">Our team will be in touch within 24 hours.</p>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsSubmitted(false)}
+                    className="w-full text-center text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                  >
+                    Edit request
+                  </button>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 gap-4">
                     <div className="relative group/input">
+                      <label htmlFor="app-request-name" className="mb-1.5 block text-sm font-medium text-foreground/80">Full name</label>
                       <Input
                         type="text"
                         name="fullName"
-                        placeholder="Full Name"
+                        id="app-request-name"
+                        autoComplete="name"
                         value={formState.fullName}
                         onChange={handleInputChange}
                         className="bg-background/20 border-primary/5 focus:border-primary/30 h-12 rounded-xl transition-all duration-300"
@@ -220,10 +201,12 @@ const Footer = () => {
                       />
                     </div>
                     <div className="relative group/input">
+                      <label htmlFor="app-request-email" className="mb-1.5 block text-sm font-medium text-foreground/80">Email address</label>
                       <Input
                         type="email"
                         name="email"
-                        placeholder="Work Email"
+                        id="app-request-email"
+                        autoComplete="email"
                         value={formState.email}
                         onChange={handleInputChange}
                         className="bg-background/20 border-primary/5 focus:border-primary/30 h-12 rounded-xl transition-all duration-300"
@@ -231,10 +214,12 @@ const Footer = () => {
                       />
                     </div>
                     <div className="relative group/input">
+                      <label htmlFor="app-request-phone" className="mb-1.5 block text-sm font-medium text-foreground/80">Phone number</label>
                       <Input
                         type="tel"
                         name="phoneNumber"
-                        placeholder="Phone Number"
+                        id="app-request-phone"
+                        autoComplete="tel"
                         value={formState.phoneNumber}
                         onChange={handleInputChange}
                         className="bg-background/20 border-primary/5 focus:border-primary/30 h-12 rounded-xl transition-all duration-300"
@@ -242,8 +227,10 @@ const Footer = () => {
                       />
                     </div>
                     <div className="relative group/input">
+                      <label htmlFor="app-request-message" className="mb-1.5 block text-sm font-medium text-foreground/80">App request details</label>
                       <Textarea
                         name="message"
+                        id="app-request-message"
                         placeholder="Briefly describe your vision..."
                         value={formState.message}
                         onChange={handleInputChange}
@@ -254,19 +241,11 @@ const Footer = () => {
                   </div>
                   <Button
                     type="submit"
-                    disabled={isSubmitting}
                     className="w-full h-14 bg-gradient-primary hover:opacity-90 transition-all duration-300 transform hover:scale-[1.02] active:scale-98 shadow-xl shadow-primary/20 font-black text-sm uppercase tracking-widest"
                   >
-                    {isSubmitting ? (
-                      <span className="flex items-center gap-3">
-                        <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                        Transmitting...
-                      </span>
-                    ) : (
-                      <span className="flex items-center gap-2">
-                        Launch Project <Rocket className="w-4 h-4" />
-                      </span>
-                    )}
+                    <span className="flex items-center gap-2">
+                      Continue with request <Rocket className="w-4 h-4" />
+                    </span>
                   </Button>
                 </form>
               )}

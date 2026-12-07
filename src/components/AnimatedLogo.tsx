@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import elVerseLogo from "@/assets/el-verse-logo-new.png";
 import { getSeasonalLogo } from "@/lib/seasonalLogo";
 
@@ -9,6 +9,7 @@ interface AnimatedLogoProps {
 
 const AnimatedLogo = ({ className = "", size = "md" }: AnimatedLogoProps) => {
   const logo = getSeasonalLogo(elVerseLogo);
+  const reduceMotion = useReducedMotion();
   const sizeClasses = {
     sm: "w-10 h-10",
     md: "w-16 h-16",
@@ -18,7 +19,7 @@ const AnimatedLogo = ({ className = "", size = "md" }: AnimatedLogoProps) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.5, rotate: -180 }}
+      initial={reduceMotion ? false : { opacity: 0, scale: 0.5, rotate: -180 }}
       animate={{ opacity: 1, scale: 1, rotate: 0 }}
       transition={{
         duration: 1,
@@ -30,14 +31,12 @@ const AnimatedLogo = ({ className = "", size = "md" }: AnimatedLogoProps) => {
     >
       {/* Outer Glowing Dynamic Ring */}
       <motion.div
-        animate={{
-          scale: [1, 1.15, 1],
-          opacity: [0.4, 0.8, 0.4],
-          rotate: [0, 180, 360],
+        animate={reduceMotion ? undefined : {
+          scale: [1, 1.08, 1],
+          rotate: [0, 180],
         }}
         transition={{
-          duration: 6,
-          repeat: Infinity,
+          duration: 3.5,
           ease: "linear",
         }}
         className="absolute inset-0 bg-gradient-to-tr from-primary via-accent to-secondary blur-md rounded-full p-[3px] shadow-[0_0_30px_rgba(var(--primary),0.3)]"
@@ -45,7 +44,7 @@ const AnimatedLogo = ({ className = "", size = "md" }: AnimatedLogoProps) => {
 
       {/* Floating & Perfectly Round Inner Container */}
       <motion.div
-        animate={{
+        animate={reduceMotion ? undefined : {
           y: [0, -8, 0],
         }}
         transition={{
@@ -61,7 +60,7 @@ const AnimatedLogo = ({ className = "", size = "md" }: AnimatedLogoProps) => {
             src={logo}
             alt="EL VERSE Logo"
             className={`${sizeClasses[size]} rounded-full object-cover aspect-square`}
-            whileHover={{
+            whileHover={reduceMotion ? undefined : {
               scale: 1.15,
               rotate: 8,
               filter: "brightness(1.1) contrast(1.1)",
@@ -73,8 +72,8 @@ const AnimatedLogo = ({ className = "", size = "md" }: AnimatedLogoProps) => {
 
       {/* Futuristic Orbiting Dot Ring */}
       <motion.div
-        animate={{ rotate: -360 }}
-        transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+        animate={reduceMotion ? undefined : { rotate: -360 }}
+        transition={{ duration: 4.5, ease: "linear" }}
         className="absolute inset-[-15%] border border-dashed border-primary/20 rounded-full pointer-events-none"
       >
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 bg-accent rounded-full shadow-[0_0_8px_rgba(var(--accent),0.8)]" />

@@ -1,16 +1,9 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { motion } from "framer-motion";
-import { 
-  Code2, 
-  Users, 
-  MessageSquare, 
-  Network, 
-  GraduationCap,
-  ExternalLink,
-  ArrowRight
-} from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import elcodersLogo from "@/assets/elcoders-logo.png";
 import elaccessLogo from "@/assets/el-access-new.jpg";
 import nexelLogo from "@/assets/nexel-new.jpg";
@@ -18,195 +11,162 @@ import elitesLogo from "@/assets/elites-new.jpg";
 import elspaceLogo from "@/assets/el-space-new.jpg";
 
 const Services = () => {
+  const reduceMotion = useReducedMotion();
+
   const services = [
     {
       id: "elcoders",
-      icon: Code2,
       title: "ELCODERS",
-      description: "Elite software development powerhouse",
-      details: "Premier team of 70+ expert developers crafting cutting-edge web applications, mobile solutions, and enterprise-grade software that transforms businesses and accelerates digital innovation across Africa.",
-      status: "Active",
+      category: "Software development",
+      description: "Custom software for web and mobile.",
+      details: "ELCODERS designs and builds digital products, business systems, automations and AI-enabled workflows.",
       link: "https://elcoders-devs.vercel.app/",
-      color: "from-blue-600 to-cyan-500",
+      external: true,
       logo: elcodersLogo,
-      features: ["Full-Stack Development", "Automations", "AI Development", "Cloud Architecture"]
+      features: ["Web applications", "Mobile apps", "Automations", "AI workflows"]
     },
     {
       id: "elaccess",
-      icon: Users,
       title: "EL ACCESS",
-      description: "Elite tech talent community",
-      details: "An exclusive society connecting ambitious tech students, interns, and emerging professionals with industry leaders. Part of our 70+ professional network providing world-class mentorship and career pathways.",
-      status: "Active",
+      category: "Talent pathways",
+      description: "Internship and career opportunities.",
+      details: "EL ACCESS connects learners and early-career technology professionals with experience and work opportunities.",
       link: "https://el-access.vercel.app/",
-      color: "from-purple-600 to-pink-500",
+      external: true,
       logo: elaccessLogo,
-      features: ["Elite Mentorship", "Industry Networking", "Career Acceleration", "Leadership Training"]
+      features: ["Internships", "Career support", "Talent access", "Professional network"]
     },
     {
       id: "elites",
-      icon: GraduationCap,
       title: "ELITES",
-      description: "West Africa's premier tech academy",
-      details: "Revolutionary tech education institute transforming careers across West Africa. Led by our 70+ industry professionals, we provide curriculum and placement programs for the next tech leaders.",
-      status: "Active",
+      category: "Technology training",
+      description: "Training and mentorship for technology careers.",
+      details: "ELITES helps learners build software skills through guided study, practical work and mentor support.",
       link: "https://elites-onboarding.vercel.app/",
-      color: "from-green-600 to-emerald-500",
+      external: true,
       logo: elitesLogo,
-      features: ["Intensive Bootcamps", "Industry Certifications", "100% Placement", "Mentorship"]
+      features: ["Software training", "Project practice", "Mentorship", "Career preparation"]
     },
     {
       id: "elspace",
-      icon: Network,
       title: "EL SPACE",
-      description: "Freelance arm of EL VERSE ECOSYSTEM",
-      details: "Next-generation platform revolutionizing how tech professionals connect with enterprises. Powered by our ecosystem of 70+ experts, it offers AI-powered matching and seamless project collaboration.",
-      status: "Active",
+      category: "Freelance work",
+      description: "Project opportunities for technology professionals.",
+      details: "EL SPACE supports freelance work and collaboration between technology professionals and clients.",
       link: "https://el-space.vercel.app/",
-      color: "from-orange-600 to-yellow-500",
+      external: true,
       logo: elspaceLogo,
-      features: ["AI-Powered Matching", "Blockchain Verification", "Enterprise Portal", "Global Talent"]
+      features: ["Freelance projects", "Client collaboration", "Remote work", "Talent connections"]
     },
     {
       id: "nexel",
-      icon: MessageSquare,
       title: "NEXEL",
-      description: "Revolutionary social media platform",
-      details: "The future of authentic social connection. Developed by our elite 70+ tech team, NEXEL redefines social media with privacy-first design, AI-powered content curation, and meaningful community building.",
-      status: "Coming August 2026",
-      link: "#",
-      color: "from-indigo-600 to-blue-500",
+      category: "Research and community",
+      description: "AI research and product incubation.",
+      details: "NEXEL is EL VERSE's initiative for exploring AI, digital products and technology communities.",
+      link: "/nexel",
+      external: false,
       logo: nexelLogo,
-      features: ["Privacy-First Design", "AI Content Curation", "Community Building", "Creator Economy"]
+      features: ["AI research", "Product incubation", "Community projects", "Technology exploration"]
     }
   ];
 
   return (
     <section id="services" className="py-32 relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-24"
-        >
-          <Badge className="mb-6 bg-primary/10 text-primary px-4 py-1.5 text-sm font-bold tracking-widest uppercase">
-            Our Tech Ecosystem
+        <div className="text-center mb-16 md:mb-20">
+          <Badge className="mb-5 bg-primary/10 text-primary px-4 py-1.5 text-sm font-semibold">
+            EL VERSE services
           </Badge>
-          <h2 className="text-5xl md:text-7xl font-black font-display mb-8 tracking-tighter">
-            Our <span className="bg-gradient-primary bg-clip-text text-transparent">Tech Universe</span>
+          <h2 className="text-4xl md:text-6xl font-black font-display mb-6 tracking-tight">
+            Technology services from learning to delivery
           </h2>
-          <p className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto leading-relaxed font-medium">
-            Discover a comprehensive ecosystem of technology solutions designed to empower
-            the next generation of African innovation.
+          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            EL VERSE connects software development, technology training, talent pathways and freelance work across West Africa.
           </p>
-        </motion.div>
+        </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => {
-            const IconComponent = service.icon;
+          {services.map((service) => {
             return (
-              <motion.div
-                key={service.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <Card className="group relative h-full overflow-hidden border-primary/10 bg-card/50 backdrop-blur-md hover:border-primary/40 transition-all duration-500">
-                  <div className={`absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r ${service.color}`} />
+              <div key={service.id}>
+                <Card className="service-card group relative h-full overflow-hidden border-primary/15 bg-card/65 backdrop-blur-md hover:border-primary/45 hover:bg-card/90">
+                  <div className="absolute top-0 left-0 w-full h-1 bg-gradient-primary" />
 
-                  <CardHeader className="pt-8">
+                  <CardHeader className="pt-7">
                     <div className="flex items-center justify-between mb-6">
-                      <div className="relative">
-                        <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-20 blur-xl rounded-full`} />
+                      <div className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-primary/15 bg-background/70 p-1.5">
                         <img
                           src={service.logo}
-                          alt={service.title}
-                          className="w-16 h-16 rounded-2xl object-cover relative z-10 border border-white/10 shadow-2xl"
+                          alt={`${service.title} logo`}
+                          loading="lazy"
+                          className="h-full w-full rounded-xl object-cover"
                         />
                       </div>
-                      <Badge variant={service.status === "Active" ? "default" : "secondary"} className="font-bold">
-                        {service.status}
+                      <Badge variant="outline" className="border-primary/20 text-muted-foreground">
+                        {service.category}
                       </Badge>
                     </div>
-                    <CardTitle className="text-2xl font-black tracking-tight mb-2 uppercase">{service.title}</CardTitle>
-                    <CardDescription className="text-primary font-bold text-sm">
+                    <CardTitle className="text-2xl font-bold tracking-tight mb-2">{service.title}</CardTitle>
+                    <CardDescription className="text-foreground/90 font-semibold text-base">
                       {service.description}
                     </CardDescription>
                   </CardHeader>
                   
-                  <CardContent className="space-y-6">
-                    <p className="text-muted-foreground text-sm leading-relaxed font-medium">
+                  <CardContent className="space-y-5">
+                    <p className="text-muted-foreground text-base leading-relaxed">
                       {service.details}
                     </p>
 
-                    <div className="grid grid-cols-2 gap-3">
-                      {service.features.map((feature, i) => (
-                        <div key={i} className="flex items-center gap-2 text-xs font-bold text-foreground/80">
-                          <div className={`w-1.5 h-1.5 rounded-full bg-gradient-to-br ${service.color}`} />
+                    <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
+                      {service.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2 text-sm text-foreground/80">
+                          <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                           {feature}
-                        </div>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
 
                     <div className="pt-4">
-                      {service.link !== "#" ? (
-                        <Button
-                          className={`w-full bg-gradient-to-r ${service.color} hover:opacity-90 text-white font-black py-6 rounded-xl transition-all duration-300 group`}
-                          onClick={() => window.open(service.link, '_blank')}
-                        >
-                          EXPLORE PLATFORM <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-2 transition-transform" />
-                        </Button>
-                      ) : (
-                        <Button
-                          variant="outline"
-                          className="w-full py-6 rounded-xl border-primary/20 font-bold hover:bg-primary/5"
-                          disabled
-                        >
-                          LAUNCHING SOON
-                        </Button>
-                      )}
+                      <Button asChild className="w-full py-6 bg-gradient-primary text-primary-foreground font-bold transition-all duration-300 hover:-translate-y-0.5 hover:opacity-95 group">
+                        {service.external ? (
+                          <a href={service.link} target="_blank" rel="noopener noreferrer">
+                            Visit {service.title} <ExternalLink aria-hidden="true" className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </a>
+                        ) : (
+                          <Link to={service.link}>
+                            View {service.title} overview <ArrowRight aria-hidden="true" className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                          </Link>
+                        )}
+                      </Button>
                     </div>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </div>
             );
           })}
         </div>
         
         {/* Unified Ecosystem CTA */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          className="mt-24 p-12 rounded-[2.5rem] bg-gradient-primary relative overflow-hidden group"
+          whileHover={reduceMotion ? undefined : { y: -3 }}
+          transition={{ type: "spring", stiffness: 260, damping: 24 }}
+          className="mt-20 md:mt-24 p-8 md:p-12 rounded-[2rem] bg-gradient-primary relative overflow-hidden"
         >
-          <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20" />
+          <div aria-hidden="true" className="absolute -right-20 -top-24 h-72 w-72 rounded-full border border-white/20" />
+          <div aria-hidden="true" className="absolute -right-8 -top-12 h-48 w-48 rounded-full border border-white/20" />
           <div className="relative z-10 text-center">
-            <h3 className="text-3xl md:text-5xl font-black text-white mb-6 tracking-tighter">
-              Ready to Join the Universe?
+            <h3 className="text-3xl md:text-5xl font-bold text-white mb-5 tracking-tight">
+              Have a project in mind?
             </h3>
-            <p className="text-white/80 text-xl mb-10 max-w-2xl mx-auto font-medium">
-              Whether you're looking for elite software solutions, tech training, or
-              exclusive career opportunities, EL VERSE is your destination.
+            <p className="text-white/90 text-lg md:text-xl mb-8 max-w-2xl mx-auto">
+              Tell us what you want to build or where you want to grow. We’ll help you find the right EL VERSE team.
             </p>
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <Button 
-                size="lg" 
-                variant="secondary"
-                className="h-16 px-10 text-lg font-black bg-white text-primary hover:bg-white/90 rounded-2xl shadow-2xl"
-                onClick={() => window.open("https://wa.link/4cwtqf", "_blank")}
-              >
-                START A PROJECT
-              </Button>
-              <Button 
-                size="lg" 
-                variant="outline"
-                className="h-16 px-10 text-lg font-black border-white text-white hover:bg-white/10 rounded-2xl"
-                onClick={() => window.open("https://wa.link/4cwtqf", "_blank")}
-              >
-                CONSULTATION
+            <div className="flex justify-center">
+              <Button asChild size="lg" variant="secondary" className="h-12 px-7 font-semibold bg-white text-slate-950 hover:bg-white/90">
+                <a href="#contact">
+                  Contact EL VERSE <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </a>
               </Button>
             </div>
           </div>

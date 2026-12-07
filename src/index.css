@@ -6,54 +6,50 @@
 
 @layer base {
   :root {
-    /* Core Brand Colors - Blue Tech Theme */
-    --background: 220 26% 4%;
-    --foreground: 210 40% 98%;
+    /* Midnight ink, teal signal, and a restrained coral accent. */
+    --background: 222 32% 7%;
+    --foreground: 205 28% 96%;
 
-    --card: 220 26% 6%;
-    --card-foreground: 210 40% 98%;
+    --card: 222 27% 10%;
+    --card-foreground: 205 28% 96%;
 
-    --popover: 220 26% 6%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 222 27% 10%;
+    --popover-foreground: 205 28% 96%;
 
-    --primary: 185 100% 45%;
-    --primary-foreground: 220 26% 4%;
+    --primary: 174 76% 43%;
+    --primary-foreground: 222 32% 7%;
 
-    --secondary: 220 14% 15%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 220 19% 17%;
+    --secondary-foreground: 205 28% 96%;
 
-    --muted: 220 14% 12%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 220 20% 14%;
+    --muted-foreground: 213 17% 70%;
 
-    --accent: 195 100% 50%;
-    --accent-foreground: 220 26% 4%;
+    --accent: 348 78% 66%;
+    --accent-foreground: 222 32% 7%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 205 28% 96%;
 
-    --border: 220 14% 15%;
-    --input: 220 14% 15%;
-    --ring: 185 100% 45%;
+    --border: 220 18% 21%;
+    --input: 220 18% 21%;
+    --ring: 174 76% 43%;
 
-    /* Brand Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(185 100% 45%), hsl(195 100% 50%));
-    --gradient-secondary: linear-gradient(135deg, hsl(220 26% 6%), hsl(220 14% 12%));
-    --gradient-hero: linear-gradient(135deg, hsl(220 26% 4%) 0%, hsl(185 100% 45% / 0.1) 50%, hsl(195 100% 50% / 0.1) 100%);
-    --gradient-accent: linear-gradient(45deg, hsl(185 100% 45%), hsl(142 76% 36%));
+    --gradient-primary: linear-gradient(118deg, hsl(174 76% 43%), hsl(190 76% 48%) 58%, hsl(348 78% 66%));
+    --gradient-secondary: linear-gradient(145deg, hsl(222 27% 10%), hsl(220 20% 14%));
+    --gradient-hero: linear-gradient(118deg, hsl(222 32% 7% / 0.96), hsl(222 27% 10% / 0.86) 55%, hsl(174 76% 43% / 0.16));
+    --gradient-accent: linear-gradient(118deg, hsl(348 78% 66%), hsl(24 88% 63%));
     
-    /* Interactive Gradients */
-    --gradient-hover: linear-gradient(135deg, hsl(185 100% 50%), hsl(195 100% 55%));
-    --gradient-card: linear-gradient(135deg, hsl(220 26% 6% / 0.8), hsl(220 14% 12% / 0.9));
+    --gradient-hover: linear-gradient(118deg, hsl(174 82% 48%), hsl(190 82% 53%) 58%, hsl(348 82% 70%));
+    --gradient-card: linear-gradient(145deg, hsl(222 27% 10% / 0.96), hsl(220 20% 14% / 0.9));
     
-    /* Success & Status Colors */
-    --success: 142 76% 36%;
-    --success-foreground: 210 40% 98%;
+    --success: 154 58% 42%;
+    --success-foreground: 205 28% 96%;
     --warning: 38 92% 50%;
-    --warning-foreground: 220 26% 4%;
+    --warning-foreground: 222 32% 7%;
     
-    /* Interactive States */
-    --hover: 217 91% 65%;
-    --focus: 260 71% 70%;
+    --hover: 190 76% 52%;
+    --focus: 174 76% 43%;
 
     --radius: 0.5rem;
 
@@ -79,19 +75,19 @@
     --foreground: 220 26% 10%;
     --card: 0 0% 100%;
     --card-foreground: 220 26% 10%;
-    --primary: 185 100% 45%;
+    --primary: 174 76% 34%;
     --primary-foreground: 0 0% 100%;
     --secondary: 217 32% 96%;
-    --secondary-foreground: 220 26% 10%;
+    --secondary-foreground: 222 32% 10%;
     --muted: 217 32% 96%;
-    --muted-foreground: 215 20% 45%;
-    --accent: 195 100% 50%;
+    --muted-foreground: 215 18% 42%;
+    --accent: 348 68% 54%;
     --accent-foreground: 0 0% 100%;
     --border: 214 32% 91%;
     --input: 214 32% 91%;
-    --ring: 185 100% 45%;
-    --gradient-primary: linear-gradient(135deg, hsl(185 100% 45%), hsl(195 100% 50%));
-    --gradient-hero: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(185 100% 45% / 0.05) 50%, hsl(195 100% 50% / 0.05) 100%);
+    --ring: 174 76% 34%;
+    --gradient-primary: linear-gradient(118deg, hsl(174 76% 34%), hsl(190 72% 38%) 58%, hsl(348 68% 54%));
+    --gradient-hero: linear-gradient(118deg, hsl(0 0% 100%) 0%, hsl(174 76% 34% / 0.07) 58%, hsl(348 68% 54% / 0.06) 100%);
   }
 }
 
@@ -119,18 +115,18 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: hsl(220 26% 5%);
+    background: hsl(222 32% 8%);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: hsl(185 100% 45% / 0.3);
+    background: hsl(174 76% 43% / 0.35);
     border-radius: 9999px;
-    border: 2px solid hsl(220 26% 5%);
+    border: 2px solid hsl(222 32% 8%);
     transition: background-color 0.2s ease;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(185 100% 45% / 0.7);
+    background: hsl(174 76% 43% / 0.8);
   }
 }
 
@@ -152,7 +148,78 @@
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.18), transparent 70%);
+  background: radial-gradient(circle at 50% 0%, hsl(174 76% 43% / 0.2), transparent 70%);
   pointer-events: none;
   z-index: 0;
+}
+
+@keyframes hero-gradient-drift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.hero-ambient {
+  background:
+    radial-gradient(ellipse at 18% 22%, hsl(174 76% 43% / 0.16), transparent 36%),
+    radial-gradient(ellipse at 82% 72%, hsl(348 78% 66% / 0.1), transparent 34%),
+    linear-gradient(145deg, hsl(222 32% 7%), hsl(222 27% 10%));
+}
+
+.hero-gradient-text {
+  background-size: 220% 220%;
+  animation: hero-gradient-drift 1.6s ease-out 1;
+}
+
+.service-card {
+  transition: transform 260ms ease, border-color 260ms ease, background-color 260ms ease;
+}
+
+.service-card img {
+  transition: transform 320ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+}
+
+.service-card:hover img {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-gradient-text {
+    animation: none;
+    background-position: 50% 50%;
+  }
+
+  .service-card,
+  .service-card img {
+    transition: none;
+  }
+
+  .service-card:hover,
+  .service-card:hover img {
+    transform: none;
+  }
+
+  .service-card,
+  .service-card img {
+    transition: none;
+  }
+
+  .service-card:hover {
+    transform: none;
+  }
+
+  .service-card:hover img {
+    transform: none;
+  }
 }
