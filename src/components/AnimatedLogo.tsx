@@ -13,7 +13,7 @@ const AnimatedLogo = ({ className = "", size = "md" }: AnimatedLogoProps) => {
   const sizeClasses = {
     sm: "w-10 h-10",
     md: "w-16 h-16",
-    lg: "w-36 h-36 md:w-44 md:h-44",
+    lg: "w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40",
     xl: "w-52 h-52 md:w-72 md:h-72",
   };
 

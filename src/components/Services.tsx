@@ -71,6 +71,25 @@ const Services = () => {
     }
   ];
 
+  const ecosystemPillars = [
+    {
+      title: "Enterprise technology",
+      description: "Software, AI-enabled workflows and digital products shaped around organizational needs."
+    },
+    {
+      title: "Research and innovation",
+      description: "Explore AI and emerging technology, test ideas and incubate new digital products."
+    },
+    {
+      title: "Talent networks",
+      description: "Connect learning and mentorship with internships, careers and freelance opportunities."
+    },
+    {
+      title: "Connected ecosystems",
+      description: "Bring people, ventures and organizations together to move African technology forward."
+    }
+  ];
+
   return (
     <section id="services" className="py-32 relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
@@ -79,11 +98,21 @@ const Services = () => {
             EL VERSE services
           </Badge>
           <h2 className="text-4xl md:text-6xl font-black font-display mb-6 tracking-tight">
-            Technology services from learning to delivery
+            An ecosystem for technology, talent and enterprise
           </h2>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            EL VERSE connects software development, technology training, talent pathways and freelance work across West Africa.
+            EL VERSE ECOSYSTEM is built for more than a single product or service. We connect enterprise technology,
+            research and innovation with talent development, opportunity and digital product delivery across Africa.
           </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14 md:mb-16">
+          {ecosystemPillars.map((pillar) => (
+            <article key={pillar.title} className="rounded-2xl border border-primary/15 bg-card/55 p-5 md:p-6">
+              <h3 className="mb-2 text-lg font-bold tracking-tight">{pillar.title}</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">{pillar.description}</p>
+            </article>
+          ))}
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

@@ -25,7 +25,7 @@ const Hero = () => {
           className="flex flex-col items-center justify-center mb-8"
         >
           <div className="mb-6">
-            <AnimatedLogo size="md" />
+            <AnimatedLogo size="lg" />
           </div>
           <h1 className="hero-gradient-text text-5xl sm:text-6xl md:text-7xl font-black font-display bg-gradient-primary bg-clip-text text-transparent tracking-tighter leading-[0.98] mb-4">
             Software and technology talent in West Africa
@@ -45,17 +45,28 @@ const Hero = () => {
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
+          className="text-base md:text-lg text-foreground/90 mb-4 max-w-4xl mx-auto leading-relaxed font-medium"
+        >
+          Pioneering the future of African technology innovation through enterprise excellence,
+          elite talent networks, and revolutionary digital ecosystems.
+        </motion.p>
+
+        <motion.p
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
           className="text-base md:text-lg text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed"
         >
-          From web and mobile software to training, internships and freelance opportunities,
-          our teams work across West Africa and remotely.
+          EL VERSE ECOSYSTEM reaches beyond software: enterprise technology, AI and research,
+          product innovation, learning, talent networks, career pathways, freelance work and
+          communities all have a place here.
         </motion.p>
         
         {/* CTA Buttons */}
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
           className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
         >
           <Button
@@ -83,7 +94,7 @@ const Hero = () => {
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.25 }}
+          transition={{ duration: 0.5, delay: 0.35 }}
           className="inline-flex items-center gap-2 bg-card/70 border border-primary/20 backdrop-blur-md px-4 py-2 rounded-full mb-7 text-sm font-semibold text-foreground shadow-lg"
         >
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-primary" />
@@ -94,7 +105,7 @@ const Hero = () => {
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.6 }}
+          transition={{ duration: 1, delay: 0.7 }}
           className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 max-w-5xl mx-auto p-6 md:p-8 rounded-[1.75rem] bg-card/55 backdrop-blur-xl border border-primary/15 shadow-2xl relative overflow-hidden"
         >
           <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-3xl rounded-full" />
