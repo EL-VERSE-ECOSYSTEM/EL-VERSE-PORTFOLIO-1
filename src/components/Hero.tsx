@@ -122,8 +122,8 @@ const Hero = () => {
             <div className="text-xs md:text-sm font-medium text-muted-foreground">Founded</div>
           </div>
           <div className="text-center">
-            <div className="text-xl sm:text-2xl md:text-3xl font-black bg-gradient-primary bg-clip-text text-transparent mb-2">Web + mobile</div>
-            <div className="text-xs md:text-sm font-medium text-muted-foreground">Product development</div>
+            <div className="text-xl sm:text-2xl md:text-3xl font-black bg-gradient-primary bg-clip-text text-transparent mb-2">100%</div>
+            <div className="text-xs md:text-sm font-medium text-muted-foreground">Customer / staff satisfaction</div>
           </div>
         </motion.div>
       </div>
