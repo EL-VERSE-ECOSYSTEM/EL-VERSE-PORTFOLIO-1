@@ -38,7 +38,7 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-xl md:text-2xl text-foreground mb-5 max-w-4xl mx-auto font-semibold tracking-tight"
         >
-          EL VERSE builds digital products and connects people to technology work.
+          EL VERSE builds digital products and connects people to technology that works.
         </motion.p>
         
         <motion.p
@@ -57,7 +57,7 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="text-base md:text-lg text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed"
         >
-          EL VERSE ECOSYSTEM reaches beyond software: enterprise technology, AI and research,
+          Reaches beyond software: enterprise technology, AI and research,
           product innovation, learning, talent networks, career pathways, freelance work and
           communities all have a place here.
         </motion.p>
