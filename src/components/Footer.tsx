@@ -13,8 +13,8 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
 const Footer = () => {
-  const signatureRef = useRef<HTMLSpanElement>(null);
-  const signatureInView = useInView(signatureRef, { once: true, amount: 0.5 });
+  const bigBrandRef = useRef<HTMLDivElement>(null);
+  const bigBrandInView = useInView(bigBrandRef, { once: true, amount: 0.45 });
   const currentYear = new Date().getFullYear();
   const logo = getSeasonalLogo(elVerseLogo);
 
@@ -58,6 +58,19 @@ const Footer = () => {
       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-primary/5 pointer-events-none" />
 
       <div className="container mx-auto px-4 py-20 relative z-10">
+        <div className="footer-big-brand-stage" aria-hidden="false">
+          <motion.div
+            ref={bigBrandRef}
+            role="img"
+            aria-label="EL VERSE"
+            className={`footer-big-brand${bigBrandInView ? " is-visible" : ""}`}
+          >
+            {Array.from("EL VERSE").map((letter, index) => (
+              <span key={`${letter}-${index}`} className="footer-big-brand-letter">{letter === " " ? "\u00a0" : letter}</span>
+            ))}
+          </motion.div>
+        </div>
+
         <div className="grid md:grid-cols-4 gap-12 lg:gap-20">
           {/* Brand Section */}
           <div className="space-y-8">
@@ -65,7 +78,7 @@ const Footer = () => {
               <div className="bg-primary/10 p-2 rounded-xl group-hover:rotate-12 transition-transform duration-500">
                 <img src={logo} alt="EL VERSE" className="w-10 h-10 object-contain" />
               </div>
-              <span className="text-3xl font-black tracking-tighter font-brand"><motion.span ref={signatureRef} className={`footer-signature${signatureInView ? " is-visible" : ""}`}>EL VERSE</motion.span> ECOSYSTEM</span>
+              <span className="text-3xl font-black tracking-tighter font-brand">EL VERSE ECOSYSTEM</span>
             </div>
             <p className="text-muted-foreground max-w-sm leading-relaxed font-medium">
               Architecting the digital future of Africa. We bridge global innovation with local excellence.

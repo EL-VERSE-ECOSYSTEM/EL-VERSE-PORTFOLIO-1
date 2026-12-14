@@ -55,10 +55,29 @@ const ecosystemPillars = [
   { title: "Connected ecosystems", description: "Bring people, ventures and organizations together to move African technology forward." },
 ];
 
+const getRememberedDivision = () => {
+  if (typeof window === "undefined") return services[0].id;
+  try {
+    const rememberedId = window.localStorage.getItem("el-verse:last-ecosystem-division");
+    return services.some((service) => service.id === rememberedId) ? rememberedId! : services[0].id;
+  } catch {
+    return services[0].id;
+  }
+};
+
 const Services = () => {
-  const [selectedId, setSelectedId] = useState("elcoders");
+  const [selectedId, setSelectedId] = useState(getRememberedDivision);
   const reduceMotion = useReducedMotion();
   const selectedService = services.find((service) => service.id === selectedId) ?? services[0];
+
+  const selectService = (serviceId: string) => {
+    setSelectedId(serviceId);
+    try {
+      window.localStorage.setItem("el-verse:last-ecosystem-division", serviceId);
+    } catch {
+      // Keep the map interactive if browser storage is unavailable.
+    }
+  };
 
   return (
     <section id="services" className="ecosystem-section relative overflow-hidden py-24 md:py-32">
@@ -99,7 +118,7 @@ const Services = () => {
                   className={`ecosystem-map-node ecosystem-map-node-${service.id}${selectedId === service.id ? " is-active" : ""}`}
                   aria-pressed={selectedId === service.id}
                   aria-controls="ecosystem-arm-details"
-                  onClick={() => setSelectedId(service.id)}
+                  onClick={() => selectService(service.id)}
                 >
                   <span className="ecosystem-node-mark"><img src={service.logo} alt="" loading="lazy" /></span>
                   <span className="ecosystem-node-copy">
