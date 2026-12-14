@@ -51,11 +51,11 @@ const Navigation = () => {
   };
 
   const arms = [
-    { name: "ELITES Academy", path: "/elites", icon: BookOpen, desc: "Onboarding & mentorship", color: "text-green-400" },
-    { name: "EL CODERS Software", path: "/elcoders", icon: Cpu, desc: "Software and AI research", color: "text-blue-400" },
-    { name: "EL SPACE Freelance", path: "/elspace", icon: Network, desc: "Global matchmaking", color: "text-orange-400" },
-    { name: "EL ACCESS Talent", path: "/elaccess", icon: Building2, desc: "Placement & contracts", color: "text-purple-400" },
-    { name: "NEXEL Social Media", path: "/nexel", icon: MessagesSquare, desc: "Social media app launching in 2027", color: "text-rose-400" },
+    { name: "ELITES Academy", path: "/elites", icon: BookOpen, desc: "Onboarding & mentorship", color: "text-primary" },
+    { name: "EL CODERS Software", path: "/elcoders", icon: Cpu, desc: "Software and AI research", color: "text-primary" },
+    { name: "EL SPACE Freelance", path: "/elspace", icon: Network, desc: "Global matchmaking", color: "text-primary" },
+    { name: "EL ACCESS Talent", path: "/elaccess", icon: Building2, desc: "Placement & contracts", color: "text-primary" },
+    { name: "NEXEL Social Media", path: "/nexel", icon: MessagesSquare, desc: "Social media app launching in 2027", color: "text-primary" },
   ];
 
   return (
@@ -154,7 +154,7 @@ const Navigation = () => {
             >
               <Button
                 size="sm"
-                className="bg-gradient-primary hover:opacity-90 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg shadow-primary/20 font-black text-xs uppercase tracking-wider py-5 px-5 rounded-xl text-white"
+                className="bg-accent hover:bg-accent/90 text-accent-foreground transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg shadow-primary/20 font-black text-xs uppercase tracking-wider py-5 px-5 rounded-xl"
                 onClick={() => window.open("https://wa.link/4cwtqf", "_blank")}
               >
                 <Phone className="w-3.5 h-3.5 mr-2" />
@@ -255,7 +255,7 @@ const Navigation = () => {
                 <div className="pt-6">
                   <Button
                     size="lg"
-                    className="h-14 px-8 text-sm bg-gradient-primary hover:opacity-90 w-full transition-all duration-300 font-black uppercase tracking-widest text-white shadow-2xl shadow-primary/30 rounded-xl"
+                    className="h-14 px-8 text-sm bg-accent hover:bg-accent/90 text-accent-foreground w-full transition-all duration-300 font-black uppercase tracking-widest shadow-2xl shadow-primary/30 rounded-xl"
                     onClick={() => {
                       window.open("https://wa.link/4cwtqf", "_blank");
                       setIsOpen(false);

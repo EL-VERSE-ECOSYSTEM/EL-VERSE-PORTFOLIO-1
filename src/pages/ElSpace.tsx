@@ -53,11 +53,11 @@ const ElSpace = () => {
               transition={{ duration: 0.8 }}
               className="text-center mb-20"
             >
-              <Badge className="mb-4 bg-orange-500/10 text-orange-400 border-orange-500/25 px-4 py-1.5 text-xs font-bold tracking-widest uppercase">
+              <Badge className="mb-4 bg-primary/10 text-primary border-primary/25 px-4 py-1.5 text-xs font-bold tracking-widest uppercase">
                 Freelance Arm of EL VERSE ECOSYSTEM
               </Badge>
               <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter uppercase font-display">
-                Empower Gigs with <span className="bg-gradient-to-r from-orange-500 via-amber-400 to-yellow-500 bg-clip-text text-transparent">EL SPACE</span>
+                Empower Gigs with <span className="bg-gradient-to-r from-primary via-primary to-accent bg-clip-text text-transparent">EL SPACE</span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto font-medium leading-relaxed">
                 Connect vetted, high-pedigree African tech talent directly with global enterprise needs. We professionalize the creator and freelance economy using AI-powered matching and standard milestone protection.
@@ -69,7 +69,7 @@ const ElSpace = () => {
                     const message = encodeURIComponent("Hi EL SPACE, I'd like to hire remote tech freelancers or get more info.");
                     window.open(`https://wa.me/2348061908715?text=${message}`, "_blank");
                   }}
-                  className="h-14 px-8 bg-gradient-to-r from-orange-600 to-yellow-500 hover:opacity-90 text-white font-black rounded-xl uppercase tracking-wider text-xs shadow-lg shadow-orange-500/20"
+                  className="h-14 px-8 bg-accent hover:bg-accent/90 text-accent-foreground font-black rounded-xl uppercase tracking-wider text-xs shadow-lg shadow-primary/20"
                 >
                   Hire Verified Tech Talent <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
@@ -79,9 +79,9 @@ const ElSpace = () => {
             {/* Core Pillars */}
             <div className="grid md:grid-cols-3 gap-8 mb-24">
               {[
-                { icon: Search, title: "AI-Powered Matching", desc: "Instantly locate the ideal frontend or backend engineer for your project scope.", text: "text-orange-400" },
-                { icon: ShieldCheck, title: "Vetted Pedigree", desc: "Every developer undergoes deep code architecture tests before listing.", text: "text-amber-400" },
-                { icon: Coins, title: "Milestone Protection", desc: "Seamless project milestone monitoring ensuring premium project delivery.", text: "text-yellow-400" }
+                { icon: Search, title: "AI-Powered Matching", desc: "Instantly locate the ideal frontend or backend engineer for your project scope.", text: "text-primary" },
+                { icon: ShieldCheck, title: "Vetted Pedigree", desc: "Every developer undergoes deep code architecture tests before listing.", text: "text-primary" },
+                { icon: Coins, title: "Milestone Protection", desc: "Seamless project milestone monitoring ensuring premium project delivery.", text: "text-accent" }
               ].map((item, idx) => (
                 <motion.div
                   key={idx}
@@ -90,9 +90,9 @@ const ElSpace = () => {
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
                 >
-                  <Card className="border-orange-500/10 bg-card/40 backdrop-blur-md hover:border-orange-500/30 transition-all rounded-[2rem]">
+                  <Card className="border-primary/10 bg-card/40 backdrop-blur-md hover:border-primary/30 transition-all rounded-[2rem]">
                     <CardContent className="p-8 text-center space-y-4">
-                      <div className="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center mx-auto text-orange-400">
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto text-primary">
                         {React.createElement(item.icon, { className: "w-6 h-6" })}
                       </div>
                       <h3 className="text-xl font-black uppercase tracking-tight">{item.title}</h3>
@@ -134,8 +134,8 @@ const ElSpace = () => {
             </motion.div>
 
             {/* CTA Box */}
-            <Card className="border-orange-500/10 bg-gradient-to-br from-orange-500/10 to-yellow-500/5 backdrop-blur-md rounded-[2.5rem] p-8 md:p-12 mb-20 text-center relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 blur-3xl rounded-full" />
+            <Card className="border-primary/10 bg-gradient-to-br from-primary/10 to-accent/5 backdrop-blur-md rounded-[2.5rem] p-8 md:p-12 mb-20 text-center relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-3xl rounded-full" />
               <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-6">Join as a Vetted Creator?</h2>
               <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8 font-medium leading-relaxed">
                 If you are a high-level developer from West Africa seeking elite global assignments, complete our developer questionnaire inside the onboarding wizard.
@@ -145,7 +145,7 @@ const ElSpace = () => {
                 onClick={() => {
                   document.getElementById('visualizer')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="h-16 px-10 bg-orange-600 hover:bg-orange-500 text-white font-black rounded-xl uppercase tracking-wider text-xs shadow-2xl"
+                className="h-16 px-10 bg-accent hover:bg-accent/90 text-accent-foreground font-black rounded-xl uppercase tracking-wider text-xs shadow-2xl"
               >
                 Launch Onboarding Wizard
               </Button>

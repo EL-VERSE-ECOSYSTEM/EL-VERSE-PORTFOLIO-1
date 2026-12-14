@@ -31,7 +31,7 @@ const Contact = () => {
       value: "elcoderssoftwares12@gmail.com",
       action: () => window.open("mailto:elcoderssoftwares12@gmail.com", "_blank"),
       color: "text-blue-500",
-      bgColor: "bg-blue-500/10"
+      bgColor: "bg-primary/10"
     },
     {
       icon: MapPin,
@@ -75,7 +75,7 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-32 relative overflow-hidden bg-card/30">
+    <section id="contact" className="surface-light py-32 relative overflow-hidden bg-background">
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -187,11 +187,11 @@ const Contact = () => {
               })}
             </div>
 
-            <div className="bg-gradient-to-br from-primary to-accent p-10 rounded-[2.5rem] text-white shadow-2xl relative overflow-hidden">
+            <div className="bg-primary p-10 rounded-[2.5rem] text-primary-foreground shadow-2xl relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 blur-3xl rounded-full translate-x-1/2 -translate-y-1/2" />
               <div className="relative z-10">
                 <h4 className="text-3xl font-black mb-4 uppercase tracking-tight leading-none">Ready for Liftoff?</h4>
-                <p className="text-white/80 font-medium mb-8 leading-relaxed">
+                <p className="text-primary-foreground font-medium mb-8 leading-relaxed">
                   Start your transformation today. Whether it's a new product or scaling your current stack,
                   EL VERSE is your elite partner.
                 </p>

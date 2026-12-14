@@ -181,7 +181,7 @@ const Footer = () => {
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex min-h-12 w-full items-center justify-center rounded-xl bg-gradient-primary px-4 py-3 text-center text-sm font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                      className="flex min-h-12 w-full items-center justify-center rounded-xl bg-accent px-4 py-3 text-center text-sm font-bold text-accent-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                     >
                       Send request on WhatsApp
                     </a>
@@ -257,7 +257,7 @@ const Footer = () => {
                   </div>
                   <Button
                     type="submit"
-                    className="w-full h-14 bg-gradient-primary hover:opacity-90 transition-all duration-300 transform hover:scale-[1.02] active:scale-98 shadow-xl shadow-primary/20 font-black text-sm uppercase tracking-widest"
+                    className="w-full h-14 bg-accent text-accent-foreground hover:bg-accent/90 transition-all duration-300 transform hover:scale-[1.02] active:scale-98 shadow-xl shadow-primary/20 font-black text-sm uppercase tracking-widest"
                   >
                     <span className="flex items-center gap-2">
                       Continue with request <Rocket className="w-4 h-4" />

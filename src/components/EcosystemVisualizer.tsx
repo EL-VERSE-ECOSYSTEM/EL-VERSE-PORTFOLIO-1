@@ -161,7 +161,7 @@ const EcosystemVisualizer = () => {
               onClick={() => setActiveTab("talent")}
               className={`px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2 ${
                 activeTab === "talent"
-                  ? "bg-gradient-primary text-white shadow-lg shadow-primary/20"
+                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -173,7 +173,7 @@ const EcosystemVisualizer = () => {
               onClick={() => setActiveTab("enterprise")}
               className={`px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2 ${
                 activeTab === "enterprise"
-                  ? "bg-gradient-primary text-white shadow-lg shadow-primary/20"
+                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -213,7 +213,7 @@ const EcosystemVisualizer = () => {
                   >
                     {/* Icon Container */}
                     <div className={`relative z-10 w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                      isSelected ? `bg-gradient-to-r ${step.color} text-white` : "bg-card border border-primary/20 text-muted-foreground"
+                      isSelected ? `bg-gradient-to-r ${step.color} text-primary-foreground` : "bg-card border border-primary/20 text-muted-foreground"
                     }`}>
                       <IconComponent className="w-5 h-5" />
                     </div>

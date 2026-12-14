@@ -251,7 +251,7 @@ const BlogPost = () => {
                 onClick={handleShare}
                 className="gap-2 border-primary/20 hover:bg-primary/10 text-xs font-bold uppercase tracking-wider"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-green-400" /> : <Share2 className="w-3.5 h-3.5" />}
+                {copied ? <Check className="w-3.5 h-3.5 text-accent" /> : <Share2 className="w-3.5 h-3.5" />}
                 {copied ? "Copied" : "Share"}
               </Button>
             </div>
@@ -306,7 +306,7 @@ const BlogPost = () => {
             <div className="pt-2 flex flex-wrap justify-center gap-4">
               <Button
                 onClick={() => window.open("https://wa.link/4cwtqf", "_blank")}
-                className="bg-gradient-primary text-white font-black uppercase tracking-wider text-xs px-6 py-5 rounded-xl shadow-lg shadow-primary/25"
+                className="bg-accent text-accent-foreground font-black uppercase tracking-wider text-xs px-6 py-5 rounded-xl shadow-lg shadow-primary/25"
               >
                 Schedule Consultation <ArrowRight className="w-4 h-4 ml-2" />
               </Button>

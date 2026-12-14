@@ -36,7 +36,7 @@ const AnnouncementPopup = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent" />
             <div className="absolute bottom-4 left-5 flex items-center gap-2 text-white">
-              <Sparkles aria-hidden="true" className="h-4 w-4 text-teal-300" />
+              <Sparkles aria-hidden="true" className="h-4 w-4 text-primary" />
               <span className="text-sm font-semibold">A season of new journeys</span>
             </div>
           </div>

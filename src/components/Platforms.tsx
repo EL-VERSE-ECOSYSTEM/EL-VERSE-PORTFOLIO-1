@@ -16,7 +16,7 @@ const PlatformWordmark = ({ platform }: { platform: PlatformEntry }) => (
 );
 
 const Platforms = () => (
-  <section id="platforms" aria-labelledby="platforms-heading" className="platforms-section relative overflow-hidden py-14 md:py-20">
+  <section id="platforms" aria-labelledby="platforms-heading" className="platforms-section surface-light relative overflow-hidden py-14 md:py-20">
     <div className="container relative z-10 mx-auto px-4">
       <h2 id="platforms-heading" className="mb-8 text-center text-2xl font-bold tracking-tight md:mb-10 md:text-4xl">
         Technology Stack & Platforms

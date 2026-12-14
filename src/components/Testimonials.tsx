@@ -50,7 +50,7 @@ const Testimonials = () => {
   ];
 
   return (
-    <section id="testimonials" className="py-24 relative overflow-hidden bg-card/10">
+    <section id="testimonials" className="surface-light py-24 relative overflow-hidden bg-background">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent pointer-events-none" />
       <div className="container mx-auto px-4 relative z-10">
 
@@ -101,7 +101,7 @@ const Testimonials = () => {
                       {/* Avatar initials with glowing ring */}
                       <div className="relative">
                         <div className="absolute inset-0 bg-primary/20 blur-md rounded-full" />
-                        <div className="relative z-10 w-12 h-12 rounded-xl bg-gradient-primary flex items-center justify-center text-white font-black text-sm">
+                        <div className="relative z-10 w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-primary-foreground font-black text-sm">
                           {test.avatar}
                         </div>
                       </div>

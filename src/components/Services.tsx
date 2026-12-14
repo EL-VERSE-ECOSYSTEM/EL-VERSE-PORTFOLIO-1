@@ -80,7 +80,7 @@ const Services = () => {
   };
 
   return (
-    <section id="services" className="ecosystem-section relative overflow-hidden py-24 md:py-32">
+    <section id="services" className="ecosystem-section surface-light relative overflow-hidden py-24 md:py-32">
       <div aria-hidden="true" className="ecosystem-section-glow absolute inset-0 pointer-events-none" />
       <div className="container relative z-10 mx-auto px-4">
         <header className="mx-auto mb-14 max-w-4xl text-center md:mb-20">
@@ -181,11 +181,11 @@ const Services = () => {
         <motion.div
           whileHover={reduceMotion ? undefined : { y: -3 }}
           transition={{ type: "spring", stiffness: 260, damping: 24 }}
-          className="mt-20 overflow-hidden rounded-[2rem] bg-gradient-primary p-8 md:mt-24 md:p-12"
+          className="mt-20 overflow-hidden rounded-[2rem] bg-primary p-8 md:mt-24 md:p-12"
         >
           <div className="relative z-10 text-center">
-            <h3 className="mb-5 text-3xl font-bold tracking-tight text-white md:text-5xl">Have a project in mind?</h3>
-            <p className="mx-auto mb-8 max-w-2xl text-lg text-white/90 md:text-xl">
+            <h3 className="mb-5 text-3xl font-bold tracking-tight text-primary-foreground md:text-5xl">Have a project in mind?</h3>
+            <p className="mx-auto mb-8 max-w-2xl text-lg text-primary-foreground/90 md:text-xl">
               Tell us what you want to build or where you want to grow. We’ll help you find the right EL VERSE team.
             </p>
             <Button asChild size="lg" variant="secondary" className="h-12 bg-white px-7 font-semibold text-slate-950 hover:bg-white/90">

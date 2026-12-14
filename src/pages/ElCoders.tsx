@@ -56,11 +56,11 @@ const ElCoders = () => {
               transition={{ duration: 0.8 }}
               className="text-center mb-20"
             >
-              <Badge className="mb-4 bg-blue-500/10 text-blue-400 border-blue-500/25 px-4 py-1.5 text-xs font-bold tracking-widest uppercase">
+              <Badge className="mb-4 bg-primary/10 text-primary border-primary/25 px-4 py-1.5 text-xs font-bold tracking-widest uppercase">
                 Elite Software Development Powerhouse
               </Badge>
               <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter uppercase font-display">
-                Engineered with <span className="bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500 bg-clip-text text-transparent">EL CODERS</span>
+                Engineered with <span className="bg-gradient-to-r from-primary via-primary to-accent bg-clip-text text-transparent">EL CODERS</span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto font-medium leading-relaxed">
                 The technical core of the EL VERSE ECOSYSTEM. A premier software engineering powerhouse comprising 70+ expert developers delivering premium commercial software, AI automations, and scalable enterprise portals.
@@ -72,7 +72,7 @@ const ElCoders = () => {
                     const message = encodeURIComponent("Hi EL CODERS, I'd like to consult on an enterprise software project.");
                     window.open(`https://wa.me/2348061908715?text=${message}`, "_blank");
                   }}
-                  className="h-14 px-8 bg-gradient-to-r from-blue-600 to-cyan-500 hover:opacity-90 text-white font-black rounded-xl uppercase tracking-wider text-xs shadow-lg shadow-blue-500/20"
+                  className="h-14 px-8 bg-accent hover:bg-accent/90 text-accent-foreground font-black rounded-xl uppercase tracking-wider text-xs shadow-lg shadow-primary/20"
                 >
                   Consult Solutions Architect <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
@@ -95,9 +95,9 @@ const ElCoders = () => {
                   viewport={{ once: true }}
                   transition={{ type: "spring", stiffness: 300, delay: idx * 0.1 }}
                 >
-                  <Card className="border-blue-500/20 bg-card/50 backdrop-blur-xl hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/10 transition-all rounded-2xl h-full">
+                  <Card className="border-primary/20 bg-card/50 backdrop-blur-xl hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 transition-all rounded-2xl h-full">
                     <CardContent className="p-6 text-center space-y-3">
-                      <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mx-auto text-blue-400 border border-blue-500/20">
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto text-primary border border-primary/20">
                         {React.createElement(item.icon, { className: "w-6 h-6" })}
                       </div>
                       <h4 className="text-base font-black uppercase tracking-tight text-foreground">{item.title}</h4>
@@ -138,8 +138,8 @@ const ElCoders = () => {
             </motion.div>
 
             {/* CTA Box */}
-            <Card className="border-blue-500/10 bg-gradient-to-br from-blue-500/10 to-indigo-500/5 backdrop-blur-md rounded-[2.5rem] p-8 md:p-12 mb-20 text-center relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 blur-3xl rounded-full" />
+            <Card className="border-primary/10 bg-gradient-to-br from-primary/10 to-accent/5 backdrop-blur-md rounded-[2.5rem] p-8 md:p-12 mb-20 text-center relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-3xl rounded-full" />
               <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-6">Need Vetted Enterprise Scalability?</h2>
               <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8 font-medium leading-relaxed">
                 Connect with supreme developer guilds. We design, execute, and deliver standard code repositories ready for immediate deployment.
@@ -150,7 +150,7 @@ const ElCoders = () => {
                   const message = encodeURIComponent("Hi EL CODERS, I'd like to get a quote for a custom software project.");
                   window.open(`https://wa.me/2348061908715?text=${message}`, "_blank");
                 }}
-                className="h-16 px-10 bg-white text-blue-600 hover:bg-white/90 font-black rounded-xl uppercase tracking-wider text-xs shadow-2xl"
+                className="h-16 px-10 bg-accent text-accent-foreground hover:bg-accent/90 font-black rounded-xl uppercase tracking-wider text-xs shadow-2xl"
               >
                 Launch Custom Quote Flow
               </Button>

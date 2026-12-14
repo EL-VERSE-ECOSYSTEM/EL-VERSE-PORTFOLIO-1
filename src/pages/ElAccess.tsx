@@ -45,11 +45,11 @@ const ElAccess = () => {
   }, []);
 
   const ecosystemLinks = [
-    { name: "EL CODERS", desc: "Bespoke Enterprise Software & AI", url: "https://elcoders-devs.vercel.app/", icon: Cpu, badge: "Production-ready", color: "from-blue-500/20 to-cyan-500/10 border-blue-500/30 text-blue-400" },
-    { name: "EL ACCESS", desc: "Premium Talent Placement Gateway", url: "https://el-access.vercel.app/", icon: Building2, badge: "Official App", color: "from-purple-500/20 to-pink-500/10 border-purple-500/30 text-purple-400" },
-    { name: "ELITES", desc: "West Africa's Top Tech Academy", url: "https://elites-onboarding.vercel.app/", icon: GraduationCap, badge: "Onboarding Open", color: "from-green-500/20 to-emerald-500/10 border-green-500/30 text-green-400" },
-    { name: "EL SPACE", desc: "Global Freelance Matchmaking Grid", url: "https://el-space.vercel.app/", icon: Network, badge: "Direct Matching", color: "from-orange-500/20 to-yellow-500/10 border-orange-500/30 text-orange-400" },
-    { name: "NEXEL", desc: "Social media app launching in 2027", url: "/nexel", icon: Sparkles, badge: "Launching 2027", color: "from-blue-500/20 to-cyan-500/10 border-blue-500/30 text-blue-400" }
+    { name: "EL CODERS", desc: "Bespoke Enterprise Software & AI", url: "https://elcoders-devs.vercel.app/", icon: Cpu, badge: "Production-ready", color: "from-primary/10 to-accent/5 border-primary/30 text-primary" },
+    { name: "EL ACCESS", desc: "Premium Talent Placement Gateway", url: "https://el-access.vercel.app/", icon: Building2, badge: "Official App", color: "from-primary/20 to-accent/10 border-primary/30 text-primary" },
+    { name: "ELITES", desc: "West Africa's Top Tech Academy", url: "https://elites-onboarding.vercel.app/", icon: GraduationCap, badge: "Onboarding Open", color: "from-primary/10 to-accent/5 border-primary/30 text-primary" },
+    { name: "EL SPACE", desc: "Global Freelance Matchmaking Grid", url: "https://el-space.vercel.app/", icon: Network, badge: "Direct Matching", color: "from-primary/20 to-accent/10 border-primary/30 text-primary" },
+    { name: "NEXEL", desc: "Social media app launching in 2027", url: "/nexel", icon: Sparkles, badge: "Launching 2027", color: "from-primary/10 to-accent/5 border-primary/30 text-primary" }
   ];
 
   const features = [
@@ -85,11 +85,11 @@ const ElAccess = () => {
               transition={{ duration: 0.8 }}
               className="text-center mb-16"
             >
-              <Badge className="mb-4 bg-purple-500/10 text-purple-400 border-purple-500/25 px-4 py-1.5 text-xs font-bold tracking-widest uppercase">
+              <Badge className="mb-4 bg-primary/10 text-primary border-primary/25 px-4 py-1.5 text-xs font-bold tracking-widest uppercase">
                 Enterprise Talent Placement Arm
               </Badge>
               <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter uppercase font-display">
-                Bridge Gaps with <span className="bg-gradient-to-r from-purple-500 via-pink-500 to-indigo-500 bg-clip-text text-transparent">EL ACCESS</span>
+                Bridge Gaps with <span className="bg-gradient-to-r from-primary via-primary to-accent bg-clip-text text-transparent">EL ACCESS</span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto font-medium leading-relaxed">
                 We connect top-tier African tech professionals directly into premium global remote teams, corporate internships, and immediate enterprise contracts.
@@ -100,7 +100,7 @@ const ElAccess = () => {
                 {syncing ? (
                   <FluidSVGLoader size={24} className="shrink-0" />
                 ) : (
-                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-accent animate-pulse shrink-0" />
                 )}
                 <span className="text-xs font-bold tracking-wider uppercase text-muted-foreground">
                   {syncing ? "Syncing Talent Placement Databases..." : `Active Placements Live: ${placementsCount} Developers`}
@@ -111,7 +111,7 @@ const ElAccess = () => {
                 <Button
                   size="lg"
                   onClick={() => window.open("https://el-access.vercel.app/", "_blank")}
-                  className="h-14 px-8 bg-gradient-to-r from-purple-600 to-pink-500 hover:opacity-90 text-white font-black rounded-xl uppercase tracking-wider text-xs shadow-lg shadow-purple-500/20"
+                  className="h-14 px-8 bg-accent hover:bg-accent/90 text-accent-foreground font-black rounded-xl uppercase tracking-wider text-xs shadow-lg shadow-primary/20"
                 >
                   Enter Placement Portal <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
@@ -128,9 +128,9 @@ const ElAccess = () => {
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
                 >
-                  <Card className="border-purple-500/10 bg-card/40 backdrop-blur-md hover:border-purple-500/30 transition-all rounded-[2rem] h-full flex flex-col justify-between">
+                  <Card className="border-primary/10 bg-card/40 backdrop-blur-md hover:border-primary/30 transition-all rounded-[2rem] h-full flex flex-col justify-between">
                     <CardContent className="p-8 space-y-4 text-center flex-grow">
-                      <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center mx-auto text-purple-400">
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto text-primary">
                         <item.icon className="w-6 h-6" />
                       </div>
                       <h3 className="text-xl font-black uppercase tracking-tight text-foreground">{item.title}</h3>
@@ -207,8 +207,8 @@ const ElAccess = () => {
             </motion.div>
 
             {/* Placements Stats CTA */}
-            <Card className="border-purple-500/10 bg-gradient-to-br from-purple-500/10 to-indigo-500/5 backdrop-blur-md rounded-[2.5rem] p-8 md:p-12 mb-20 text-center relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 blur-3xl rounded-full" />
+            <Card className="border-primary/10 bg-gradient-to-br from-primary/10 to-accent/5 backdrop-blur-md rounded-[2.5rem] p-8 md:p-12 mb-20 text-center relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-3xl rounded-full" />
               <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-6">Need On-Demand Professional Talent?</h2>
               <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8 font-medium leading-relaxed">
                 Connect directly with the EL ACCESS matching engine. We arrange vetted profiles, process milestone compliance, and sync contractors seamlessly into your Slack or Teams workspaces.
@@ -217,7 +217,7 @@ const ElAccess = () => {
                 <Button
                   size="lg"
                   onClick={() => window.open("https://el-access.vercel.app/", "_blank")}
-                  className="h-16 px-10 bg-purple-600 hover:bg-purple-500 text-white font-black rounded-xl uppercase tracking-wider text-xs shadow-2xl shadow-purple-500/20"
+                  className="h-16 px-10 bg-accent hover:bg-accent/90 text-accent-foreground font-black rounded-xl uppercase tracking-wider text-xs shadow-2xl shadow-primary/20"
                 >
                   Direct Client Portal
                 </Button>
@@ -228,7 +228,7 @@ const ElAccess = () => {
                     const message = encodeURIComponent("Hi EL ACCESS, I'm a developer interested in remote corporate placements.");
                     window.open(`https://wa.me/2348061908715?text=${message}`, "_blank");
                   }}
-                  className="h-16 px-10 border-purple-500/20 hover:bg-purple-500/5 font-black rounded-xl uppercase tracking-wider text-xs"
+                  className="h-16 px-10 border-primary/20 hover:bg-primary/5 font-black rounded-xl uppercase tracking-wider text-xs"
                 >
                   Request Onboarding Sync
                 </Button>

@@ -190,7 +190,7 @@ const LeadWizard = () => {
   };
 
   return (
-    <section id="wizard" className="py-24 relative overflow-hidden bg-gradient-to-b from-card/20 via-background to-card/20">
+    <section id="wizard" className="surface-light py-24 relative overflow-hidden bg-background">
       <div className="absolute inset-0 bg-gradient-primary opacity-5 pointer-events-none" />
       <div className="container mx-auto px-4 relative z-10 max-w-4xl">
 
@@ -289,7 +289,7 @@ const LeadWizard = () => {
                           {opt.desc && <p className="text-xs font-semibold text-muted-foreground leading-relaxed">{opt.desc}</p>}
                         </div>
                         <div className={`w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 ${
-                          isMultiSelected(opt.value) ? "bg-primary border-primary text-white" : "border-primary/20"
+                          isMultiSelected(opt.value) ? "bg-primary border-primary text-primary-foreground" : "border-primary/20"
                         }`}>
                           {isMultiSelected(opt.value) && <Check className="w-4 h-4" />}
                         </div>
@@ -355,7 +355,7 @@ const LeadWizard = () => {
                           }
                         }}
                         disabled={!name || !email || !answers[currentQuestion.id]}
-                        className="h-12 px-8 bg-gradient-primary hover:opacity-90 font-black uppercase text-xs tracking-wider rounded-xl text-white"
+                        className="h-12 px-8 bg-accent hover:bg-accent/90 text-accent-foreground font-black uppercase text-xs tracking-wider rounded-xl"
                       >
                         Get Recommendations <Sparkles className="w-4 h-4 ml-2" />
                       </Button>
@@ -366,7 +366,7 @@ const LeadWizard = () => {
                           currentQuestion.type === "multi-select" &&
                           ((answers[currentQuestion.id] as string[]) || []).length === 0
                         }
-                        className="h-12 px-8 bg-gradient-primary hover:opacity-90 font-black uppercase text-xs tracking-wider rounded-xl text-white"
+                        className="h-12 px-8 bg-accent hover:bg-accent/90 text-accent-foreground font-black uppercase text-xs tracking-wider rounded-xl"
                       >
                         Next Step <ArrowRight className="w-4 h-4 ml-2" />
                       </Button>

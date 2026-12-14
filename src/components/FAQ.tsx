@@ -68,15 +68,15 @@ const FAQ = () => {
   }, []);
 
   const arms = [
-    { arm: "ELITES", purpose: "Mentorship & Learning", func: "Entry Point: Developers learn and build their foundational skills with mentor guidance.", bg: "from-green-500/10 to-emerald-500/5", border: "border-green-500/20", text: "text-green-400" },
-    { arm: "EL ACCESS", purpose: "Internships", func: "Gain Experience: Place learners into paid internships for real-world professional experience.", bg: "from-purple-500/10 to-pink-500/5", border: "border-purple-500/20", text: "text-purple-400" },
-    { arm: "ELSPACE", purpose: "Freelance", func: "Earn Independently: Connect skilled talent with freelance gigs to earn and build a portfolio.", bg: "from-orange-500/10 to-yellow-500/5", border: "border-orange-500/20", text: "text-orange-400" },
-    { arm: "EL CODERS", purpose: "Development", func: "Professional Building: Offer a platform to build commercial MVPs and apps for clients.", bg: "from-blue-500/10 to-cyan-500/5", border: "border-blue-500/20", text: "text-blue-400" },
-    { arm: "NEXEL", purpose: "Social Community", func: "Connect & Grow: A social hub for networking, collaboration, and community engagement.", bg: "from-indigo-500/10 to-blue-500/5", border: "border-indigo-500/20", text: "text-indigo-400" },
+    { arm: "ELITES", purpose: "Mentorship & Learning", func: "Entry Point: Developers learn and build their foundational skills with mentor guidance.", bg: "from-primary/10 to-accent/5", border: "border-primary/20", text: "text-primary" },
+    { arm: "EL ACCESS", purpose: "Internships", func: "Gain Experience: Place learners into paid internships for real-world professional experience.", bg: "from-primary/10 to-accent/5", border: "border-primary/20", text: "text-primary" },
+    { arm: "ELSPACE", purpose: "Freelance", func: "Earn Independently: Connect skilled talent with freelance gigs to earn and build a portfolio.", bg: "from-primary/10 to-accent/5", border: "border-primary/20", text: "text-primary" },
+    { arm: "EL CODERS", purpose: "Development", func: "Professional Building: Offer a platform to build commercial MVPs and apps for clients.", bg: "from-primary/10 to-accent/5", border: "border-primary/20", text: "text-primary" },
+    { arm: "NEXEL", purpose: "Social Community", func: "Connect & Grow: A social hub for networking, collaboration, and community engagement.", bg: "from-primary/10 to-accent/5", border: "border-primary/20", text: "text-primary" },
   ];
 
   return (
-    <section id="faq" className="py-32 relative overflow-hidden bg-background">
+    <section id="faq" className="surface-light py-32 relative overflow-hidden bg-background">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent pointer-events-none" />
 
       <div className="container mx-auto px-4 relative z-10">

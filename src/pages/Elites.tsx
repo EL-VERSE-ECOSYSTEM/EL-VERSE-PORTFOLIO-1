@@ -55,11 +55,11 @@ const Elites = () => {
               transition={{ duration: 0.8 }}
               className="text-center mb-20"
             >
-              <Badge className="mb-4 bg-green-500/10 text-green-400 border-green-500/25 px-4 py-1.5 text-xs font-bold tracking-widest uppercase">
+              <Badge className="mb-4 bg-primary/10 text-primary border-primary/25 px-4 py-1.5 text-xs font-bold tracking-widest uppercase">
                 West Africa's Premier Tech Academy
               </Badge>
               <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter uppercase font-display">
-                Welcome to <span className="bg-gradient-to-r from-green-500 via-emerald-400 to-teal-500 bg-clip-text text-transparent">ELITES</span>
+                Welcome to <span className="bg-gradient-to-r from-primary via-primary to-accent bg-clip-text text-transparent">ELITES</span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto font-medium leading-relaxed">
                 Empowering emerging talent with world-class mentor-guided technical bootcamps. Transition from a total beginner to a production-ready software expert in West Africa.
@@ -68,7 +68,7 @@ const Elites = () => {
                 <Button
                   size="lg"
                   onClick={() => window.open("https://elites-onboarding.vercel.app/", "_blank")}
-                  className="h-14 px-8 bg-gradient-to-r from-green-600 to-emerald-500 hover:opacity-90 text-white font-black rounded-xl uppercase tracking-wider text-xs shadow-lg shadow-green-500/20"
+                  className="h-14 px-8 bg-accent hover:bg-accent/90 text-accent-foreground font-black rounded-xl uppercase tracking-wider text-xs shadow-lg shadow-primary/20"
                 >
                   Apply to Academy <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
@@ -78,9 +78,9 @@ const Elites = () => {
             {/* Grid of Perks */}
             <div className="grid md:grid-cols-3 gap-8 mb-24">
               {[
-                { icon: BookOpen, title: "Curriculum Excellence", desc: "Up-to-date courses aligned with direct global workspace requirements and real commercial codebases.", text: "text-green-400" },
-                { icon: Users, title: "1-on-1 Mentorship", desc: "Guided directly by our elite team of 70+ professional software engineers, architects, and product leads.", text: "text-emerald-400" },
-                { icon: Trophy, title: "Internship Pipeline", desc: "Successful graduates gain priority direct placement into paid EL ACCESS corporate internship assignments.", text: "text-teal-400" }
+                { icon: BookOpen, title: "Curriculum Excellence", desc: "Up-to-date courses aligned with direct global workspace requirements and real commercial codebases.", text: "text-primary" },
+                { icon: Users, title: "1-on-1 Mentorship", desc: "Guided directly by our elite team of 70+ professional software engineers, architects, and product leads.", text: "text-accent" },
+                { icon: Trophy, title: "Internship Pipeline", desc: "Successful graduates gain priority direct placement into paid EL ACCESS corporate internship assignments.", text: "text-accent" }
               ].map((item, idx) => (
                 <motion.div
                   key={idx}
@@ -90,9 +90,9 @@ const Elites = () => {
                   viewport={{ once: true }}
                   transition={{ type: "spring", stiffness: 300, delay: idx * 0.1 }}
                 >
-                  <Card className="border-green-500/20 bg-card/50 backdrop-blur-xl hover:border-green-500/50 hover:shadow-2xl hover:shadow-green-500/10 transition-all rounded-[2rem] h-full">
+                  <Card className="border-primary/20 bg-card/50 backdrop-blur-xl hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 transition-all rounded-[2rem] h-full">
                     <CardContent className="p-8 text-center space-y-4">
-                      <div className="w-14 h-14 rounded-2xl bg-green-500/10 flex items-center justify-center mx-auto text-green-400 border border-green-500/20">
+                      <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto text-primary border border-primary/20">
                         {React.createElement(item.icon, { className: "w-7 h-7" })}
                       </div>
                       <h3 className="text-xl font-black uppercase tracking-tight text-foreground">{item.title}</h3>
@@ -133,27 +133,27 @@ const Elites = () => {
             </motion.div>
 
             {/* Impact Highlights */}
-            <Card className="border-green-500/10 bg-gradient-to-br from-green-500/10 to-teal-500/5 backdrop-blur-md rounded-[2.5rem] p-8 md:p-12 mb-20 text-center relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-green-500/10 blur-3xl rounded-full" />
+            <Card className="border-primary/10 bg-gradient-to-br from-primary/10 to-accent/5 backdrop-blur-md rounded-[2.5rem] p-8 md:p-12 mb-20 text-center relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-3xl rounded-full" />
               <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-6">Designed For Income First</h2>
               <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8 font-medium leading-relaxed">
                 Rather than optimizing solely for traditional jobs in limited spaces, we construct skill sets that enable high-end global remote freelancing and digital product launching.
               </p>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto pt-6 border-t border-green-500/15">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto pt-6 border-t border-primary/15">
                 <div>
-                  <div className="text-3xl font-black text-green-400">100%</div>
+                  <div className="text-3xl font-black text-primary">100%</div>
                   <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Mentorship Guidance</p>
                 </div>
                 <div>
-                  <div className="text-3xl font-black text-green-400">70+</div>
+                  <div className="text-3xl font-black text-primary">70+</div>
                   <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Expert Advisors</p>
                 </div>
                 <div>
-                  <div className="text-3xl font-black text-green-400">3 Months</div>
+                  <div className="text-3xl font-black text-primary">3 Months</div>
                   <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Typical Career Entry</p>
                 </div>
                 <div>
-                  <div className="text-3xl font-black text-green-400">Paid</div>
+                  <div className="text-3xl font-black text-primary">Paid</div>
                   <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Internship Pathways</p>
                 </div>
               </div>
