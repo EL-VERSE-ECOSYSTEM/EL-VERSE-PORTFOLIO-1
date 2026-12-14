@@ -69,17 +69,19 @@ const Navigation = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <motion.div
+          <motion.button
+            type="button"
+            aria-label="EL VERSE home"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="flex items-center space-x-3 cursor-pointer group"
+            className="flex items-center space-x-3 text-left group"
             onClick={() => navigateToPage("/")}
           >
             <AnimatedLogo size="sm" />
             <span className="text-xl md:text-2xl font-black tracking-tighter bg-gradient-primary bg-clip-text text-transparent group-hover:scale-[1.02] transition-transform duration-300 uppercase font-display">
               EL VERSE
             </span>
-          </motion.div>
+          </motion.button>
           
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-6">
@@ -163,6 +165,10 @@ const Navigation = () => {
           
           {/* Mobile Menu Button */}
           <motion.button
+            type="button"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="md:hidden p-2 text-foreground relative z-50 rounded-xl bg-card border border-primary/5 hover:bg-primary/5"
@@ -198,6 +204,7 @@ const Navigation = () => {
         <AnimatePresence>
           {isOpen && (
             <motion.div
+              id="mobile-navigation"
               initial={{ opacity: 0, y: "-100%" }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: "-100%" }}

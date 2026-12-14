@@ -10,8 +10,8 @@ import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import FloatingSupport from "@/components/FloatingSupport";
-import AnimatedBackground from "@/components/AnimatedBackground";
 import AnnouncementPopup from "@/components/AnnouncementPopup";
+import Platforms from "@/components/Platforms";
 
 const Index = () => {
   return (
@@ -40,7 +40,6 @@ const Index = () => {
           ]
         }}
       />
-      <AnimatedBackground />
       <AnnouncementPopup />
 
       <div className="relative z-10">
@@ -50,6 +49,7 @@ const Index = () => {
           <Hero />
 
           <Services />
+          <Platforms />
           <EcosystemVisualizer />
           <LeadWizard />
           <About />

@@ -9,9 +9,12 @@ import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
 import React from "react";
 
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 
 const Footer = () => {
+  const signatureRef = useRef<HTMLSpanElement>(null);
+  const signatureInView = useInView(signatureRef, { once: true, amount: 0.5 });
   const currentYear = new Date().getFullYear();
   const logo = getSeasonalLogo(elVerseLogo);
 
@@ -62,7 +65,7 @@ const Footer = () => {
               <div className="bg-primary/10 p-2 rounded-xl group-hover:rotate-12 transition-transform duration-500">
                 <img src={logo} alt="EL VERSE" className="w-10 h-10 object-contain" />
               </div>
-              <span className="text-3xl font-black tracking-tighter font-brand">EL VERSE ECOSYSTEM</span>
+              <span className="text-3xl font-black tracking-tighter font-brand"><motion.span ref={signatureRef} className={`footer-signature${signatureInView ? " is-visible" : ""}`}>EL VERSE</motion.span> ECOSYSTEM</span>
             </div>
             <p className="text-muted-foreground max-w-sm leading-relaxed font-medium">
               Architecting the digital future of Africa. We bridge global innovation with local excellence.
