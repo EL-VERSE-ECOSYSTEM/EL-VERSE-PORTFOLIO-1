@@ -49,13 +49,13 @@ const Index = () => {
           <Hero />
 
           <Services />
-          <Platforms />
           <EcosystemVisualizer />
           <LeadWizard />
           <About />
           <Testimonials />
           <FAQ />
           <Contact />
+          <Platforms />
         </main>
 
         <Footer />

@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { motion, useReducedMotion } from "framer-motion";
@@ -10,194 +10,168 @@ import nexelLogo from "@/assets/nexel-new.jpg";
 import elitesLogo from "@/assets/elites-new.jpg";
 import elspaceLogo from "@/assets/el-space-new.jpg";
 
+const services = [
+  {
+    id: "elcoders", title: "ELCODERS", category: "Software development and AI research",
+    description: "Custom software for web and mobile.",
+    details: "ELCODERS designs and builds digital products, business systems, automations and AI-enabled workflows. ELCODERS also conducts AI research.",
+    link: "https://elcoders-devs.vercel.app/", external: true, logo: elcodersLogo,
+    features: ["Web applications", "Mobile apps", "Automations", "AI research"],
+  },
+  {
+    id: "elites", title: "ELITES", category: "Technology training",
+    description: "Training and mentorship for technology careers.",
+    details: "ELITES helps learners build software skills through guided study, practical work and mentor support.",
+    link: "https://elites-onboarding.vercel.app/", external: true, logo: elitesLogo,
+    features: ["Software training", "Project practice", "Mentorship", "Career preparation"],
+  },
+  {
+    id: "elaccess", title: "EL ACCESS", category: "Talent pathways",
+    description: "Internship and career opportunities.",
+    details: "EL ACCESS connects learners and early-career technology professionals with experience and work opportunities.",
+    link: "https://el-access.vercel.app/", external: true, logo: elaccessLogo,
+    features: ["Internships", "Career support", "Talent access", "Professional network"],
+  },
+  {
+    id: "elspace", title: "EL SPACE", category: "Freelance work",
+    description: "Project opportunities for technology professionals.",
+    details: "EL SPACE supports freelance work and collaboration between technology professionals and clients.",
+    link: "https://el-space.vercel.app/", external: true, logo: elspaceLogo,
+    features: ["Freelance projects", "Client collaboration", "Remote work", "Talent connections"],
+  },
+  {
+    id: "nexel", title: "NEXEL", category: "Social media app",
+    description: "Social media app launching in 2027.",
+    details: "NEXEL is EL VERSE's social media app, launching in 2027.",
+    link: "/nexel", external: false, logo: nexelLogo,
+    features: ["Social media", "Community", "Creators", "2027 launch"],
+  },
+];
+
+const ecosystemPillars = [
+  { title: "Enterprise technology", description: "Software, AI-enabled workflows and digital products shaped around organizational needs." },
+  { title: "Research and innovation", description: "Explore AI and emerging technology, test ideas and incubate new digital products." },
+  { title: "Talent networks", description: "Connect learning and mentorship with internships, careers and freelance opportunities." },
+  { title: "Connected ecosystems", description: "Bring people, ventures and organizations together to move African technology forward." },
+];
+
 const Services = () => {
+  const [selectedId, setSelectedId] = useState("elcoders");
   const reduceMotion = useReducedMotion();
-
-  const services = [
-    {
-      id: "elcoders",
-      title: "ELCODERS",
-      category: "Software development and AI research",
-      description: "Custom software for web and mobile.",
-      details: "ELCODERS designs and builds digital products, business systems, automations and AI-enabled workflows. ELCODERS also conducts AI research.",
-      link: "https://elcoders-devs.vercel.app/",
-      external: true,
-      logo: elcodersLogo,
-      features: ["Web applications", "Mobile apps", "Automations", "AI research"]
-    },
-    {
-      id: "elaccess",
-      title: "EL ACCESS",
-      category: "Talent pathways",
-      description: "Internship and career opportunities.",
-      details: "EL ACCESS connects learners and early-career technology professionals with experience and work opportunities.",
-      link: "https://el-access.vercel.app/",
-      external: true,
-      logo: elaccessLogo,
-      features: ["Internships", "Career support", "Talent access", "Professional network"]
-    },
-    {
-      id: "elites",
-      title: "ELITES",
-      category: "Technology training",
-      description: "Training and mentorship for technology careers.",
-      details: "ELITES helps learners build software skills through guided study, practical work and mentor support.",
-      link: "https://elites-onboarding.vercel.app/",
-      external: true,
-      logo: elitesLogo,
-      features: ["Software training", "Project practice", "Mentorship", "Career preparation"]
-    },
-    {
-      id: "elspace",
-      title: "EL SPACE",
-      category: "Freelance work",
-      description: "Project opportunities for technology professionals.",
-      details: "EL SPACE supports freelance work and collaboration between technology professionals and clients.",
-      link: "https://el-space.vercel.app/",
-      external: true,
-      logo: elspaceLogo,
-      features: ["Freelance projects", "Client collaboration", "Remote work", "Talent connections"]
-    },
-    {
-      id: "nexel",
-      title: "NEXEL",
-      category: "Social media app",
-      description: "Social media app launching in 2027.",
-      details: "NEXEL is EL VERSE's social media app, launching in 2027.",
-      link: "/nexel",
-      external: false,
-      logo: nexelLogo,
-      features: ["Social media", "Community", "Creators", "2027 launch"]
-    }
-  ];
-
-  const ecosystemPillars = [
-    {
-      title: "Enterprise technology",
-      description: "Software, AI-enabled workflows and digital products shaped around organizational needs."
-    },
-    {
-      title: "Research and innovation",
-      description: "Explore AI and emerging technology, test ideas and incubate new digital products."
-    },
-    {
-      title: "Talent networks",
-      description: "Connect learning and mentorship with internships, careers and freelance opportunities."
-    },
-    {
-      title: "Connected ecosystems",
-      description: "Bring people, ventures and organizations together to move African technology forward."
-    }
-  ];
+  const selectedService = services.find((service) => service.id === selectedId) ?? services[0];
 
   return (
-    <section id="services" className="py-32 relative overflow-hidden">
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-16 md:mb-20">
-          <Badge className="mb-5 bg-primary/10 text-primary px-4 py-1.5 text-sm font-semibold">
-            EL VERSE services
-          </Badge>
-          <h2 className="text-4xl md:text-6xl font-black font-display mb-6 tracking-tight">
-            An ecosystem for technology, talent and enterprise
-          </h2>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+    <section id="services" className="ecosystem-section relative overflow-hidden py-24 md:py-32">
+      <div aria-hidden="true" className="ecosystem-section-glow absolute inset-0 pointer-events-none" />
+      <div className="container relative z-10 mx-auto px-4">
+        <header className="mx-auto mb-14 max-w-4xl text-center md:mb-20">
+          <Badge className="mb-5 bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary">EL VERSE services</Badge>
+          <h2 className="mb-6 text-4xl font-black tracking-tight md:text-6xl">An ecosystem for technology, talent and enterprise</h2>
+          <p className="mx-auto max-w-3xl text-lg leading-relaxed text-muted-foreground md:text-xl">
             EL VERSE ECOSYSTEM is built for more than a single product or service. We connect enterprise technology,
             research and innovation with talent development, opportunity and digital product delivery across Africa.
           </p>
+        </header>
+
+        <div className="ecosystem-map-layout mx-auto grid max-w-6xl items-center gap-12 xl:grid-cols-[1.05fr_.95fr]">
+          <div className="ecosystem-map-column">
+            <div className="ecosystem-orbit-map" role="group" aria-label="Explore EL VERSE ecosystem divisions">
+              <svg className="ecosystem-orbit-lines" viewBox="0 0 700 560" preserveAspectRatio="none" aria-hidden="true">
+                <circle cx="350" cy="280" r="152" className="ecosystem-orbit-ring" />
+                <path d="M350 280 L350 72 M350 280 L580 190 M350 280 L505 460 M350 280 L195 460 M350 280 L120 190" className="ecosystem-orbit-connector" />
+                <circle cx="350" cy="72" r="3" className="ecosystem-orbit-point" />
+                <circle cx="580" cy="190" r="3" className="ecosystem-orbit-point" />
+                <circle cx="505" cy="460" r="3" className="ecosystem-orbit-point" />
+                <circle cx="195" cy="460" r="3" className="ecosystem-orbit-point" />
+                <circle cx="120" cy="190" r="3" className="ecosystem-orbit-point" />
+              </svg>
+
+              <div className="ecosystem-map-core" aria-label="EL VERSE ECOSYSTEM, parent identity">
+                <span className="ecosystem-core-overline">One connected universe</span>
+                <span className="ecosystem-core-name">EL VERSE</span>
+                <span className="ecosystem-core-label">ECOSYSTEM</span>
+              </div>
+
+              {services.map((service, index) => (
+                <button
+                  key={service.id}
+                  type="button"
+                  className={`ecosystem-map-node ecosystem-map-node-${service.id}${selectedId === service.id ? " is-active" : ""}`}
+                  aria-pressed={selectedId === service.id}
+                  aria-controls="ecosystem-arm-details"
+                  onClick={() => setSelectedId(service.id)}
+                >
+                  <span className="ecosystem-node-mark"><img src={service.logo} alt="" loading="lazy" /></span>
+                  <span className="ecosystem-node-copy">
+                    <span className="ecosystem-node-name">{service.title}</span>
+                    <span className="ecosystem-node-category">{service.category}</span>
+                  </span>
+                  <span className="ecosystem-node-indicator" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+            <p className="mt-4 text-center text-sm text-muted-foreground">Select a division to explore its place in EL VERSE.</p>
+          </div>
+
+          <motion.article
+            id="ecosystem-arm-details"
+            key={selectedService.id}
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.28 }}
+            aria-live="polite"
+            aria-atomic="true"
+            className="ecosystem-detail-panel"
+          >
+            <div className="ecosystem-detail-head">
+              <img src={selectedService.logo} alt="" loading="lazy" />
+              <div>
+                <span className="ecosystem-detail-parent">EL VERSE ECOSYSTEM</span>
+                <h3>{selectedService.title}</h3>
+                <p>{selectedService.category}</p>
+              </div>
+            </div>
+            <p className="ecosystem-detail-description">{selectedService.description}</p>
+            <p className="ecosystem-detail-body">{selectedService.details}</p>
+            <ul className="ecosystem-detail-features">
+              {selectedService.features.map((feature) => <li key={feature}>{feature}</li>)}
+            </ul>
+            <Button asChild className="mt-8 h-12 px-6">
+              {selectedService.external ? (
+                <a href={selectedService.link} target="_blank" rel="noopener noreferrer">
+                  Visit {selectedService.title} <ExternalLink aria-hidden="true" className="ml-2 h-4 w-4" />
+                </a>
+              ) : (
+                <Link to={selectedService.link}>
+                  View {selectedService.title} overview <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
+                </Link>
+              )}
+            </Button>
+          </motion.article>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14 md:mb-16">
+        <div className="ecosystem-capabilities mt-20 md:mt-28" aria-label="EL VERSE ecosystem capabilities">
           {ecosystemPillars.map((pillar) => (
-            <article key={pillar.title} className="rounded-2xl border border-primary/15 bg-card/55 p-5 md:p-6">
-              <h3 className="mb-2 text-lg font-bold tracking-tight">{pillar.title}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">{pillar.description}</p>
+            <article key={pillar.title} className="ecosystem-capability">
+              <h3>{pillar.title}</h3>
+              <p>{pillar.description}</p>
             </article>
           ))}
         </div>
-        
-        <div className="ecosystem-service-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
-          {services.map((service) => {
-            return (
-              <div key={service.id}>
-                <Card className="service-card group relative h-full overflow-hidden border-primary/15 bg-card/65 backdrop-blur-md hover:border-primary/45 hover:bg-card/90">
-                  <div className="absolute top-0 left-0 w-full h-1 bg-gradient-primary" />
 
-                  <CardHeader className="pt-7">
-                    <div className="flex items-center justify-between mb-6">
-                      <div className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-primary/15 bg-background/70 p-1.5">
-                        <img
-                          src={service.logo}
-                          alt={`${service.title} logo`}
-                          loading="lazy"
-                          className="h-full w-full rounded-xl object-cover"
-                        />
-                      </div>
-                      <Badge variant="outline" className="border-primary/20 text-muted-foreground">
-                        {service.category}
-                      </Badge>
-                    </div>
-                    <CardTitle className="text-2xl font-bold tracking-tight mb-2">{service.title}</CardTitle>
-                    <CardDescription className="text-foreground/90 font-semibold text-base">
-                      {service.description}
-                    </CardDescription>
-                  </CardHeader>
-                  
-                  <CardContent className="space-y-5">
-                    <p className="text-muted-foreground text-base leading-relaxed">
-                      {service.details}
-                    </p>
-
-                    <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
-                      {service.features.map((feature) => (
-                        <li key={feature} className="flex items-start gap-2 text-sm text-foreground/80">
-                          <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="pt-4">
-                      <Button asChild className="w-full py-6 bg-gradient-primary text-primary-foreground font-bold transition-all duration-300 hover:-translate-y-0.5 hover:opacity-95 group">
-                        {service.external ? (
-                          <a href={service.link} target="_blank" rel="noopener noreferrer">
-                            Visit {service.title} <ExternalLink aria-hidden="true" className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                          </a>
-                        ) : (
-                          <Link to={service.link}>
-                            View {service.title} overview <ArrowRight aria-hidden="true" className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                          </Link>
-                        )}
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            );
-          })}
-        </div>
-        
-        {/* Unified Ecosystem CTA */}
         <motion.div
           whileHover={reduceMotion ? undefined : { y: -3 }}
           transition={{ type: "spring", stiffness: 260, damping: 24 }}
-          className="mt-20 md:mt-24 p-8 md:p-12 rounded-[2rem] bg-gradient-primary relative overflow-hidden"
+          className="mt-20 overflow-hidden rounded-[2rem] bg-gradient-primary p-8 md:mt-24 md:p-12"
         >
-          <div aria-hidden="true" className="absolute -right-20 -top-24 h-72 w-72 rounded-full border border-white/20" />
-          <div aria-hidden="true" className="absolute -right-8 -top-12 h-48 w-48 rounded-full border border-white/20" />
           <div className="relative z-10 text-center">
-            <h3 className="text-3xl md:text-5xl font-bold text-white mb-5 tracking-tight">
-              Have a project in mind?
-            </h3>
-            <p className="text-white/90 text-lg md:text-xl mb-8 max-w-2xl mx-auto">
+            <h3 className="mb-5 text-3xl font-bold tracking-tight text-white md:text-5xl">Have a project in mind?</h3>
+            <p className="mx-auto mb-8 max-w-2xl text-lg text-white/90 md:text-xl">
               Tell us what you want to build or where you want to grow. We’ll help you find the right EL VERSE team.
             </p>
-            <div className="flex justify-center">
-              <Button asChild size="lg" variant="secondary" className="h-12 px-7 font-semibold bg-white text-slate-950 hover:bg-white/90">
-                <a href="#contact">
-                  Contact EL VERSE <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                </a>
-              </Button>
-            </div>
+            <Button asChild size="lg" variant="secondary" className="h-12 bg-white px-7 font-semibold text-slate-950 hover:bg-white/90">
+              <a href="#contact">Contact EL VERSE <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" /></a>
+            </Button>
           </div>
         </motion.div>
       </div>

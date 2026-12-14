@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -31,6 +31,7 @@ interface PipelineStep {
 const EcosystemVisualizer = () => {
   const [activeTab, setActiveTab] = useState<"talent" | "enterprise">("talent");
   const [selectedStep, setSelectedStep] = useState<string>("elites");
+  const reduceMotion = useReducedMotion();
 
   const talentSteps: PipelineStep[] = [
     {
@@ -155,6 +156,8 @@ const EcosystemVisualizer = () => {
         <div className="flex justify-center mb-12">
           <div className="bg-card border border-primary/15 p-1.5 rounded-2xl flex gap-2">
             <button
+              type="button"
+              aria-pressed={activeTab === "talent"}
               onClick={() => setActiveTab("talent")}
               className={`px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2 ${
                 activeTab === "talent"
@@ -165,6 +168,8 @@ const EcosystemVisualizer = () => {
               <Zap className="w-4 h-4" /> Talent/Learner Journey
             </button>
             <button
+              type="button"
+              aria-pressed={activeTab === "enterprise"}
               onClick={() => setActiveTab("enterprise")}
               className={`px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2 ${
                 activeTab === "enterprise"
@@ -189,15 +194,18 @@ const EcosystemVisualizer = () => {
               {/* Timeline continuous vertical line */}
               <div className="absolute left-10 top-6 bottom-6 w-0.5 bg-gradient-to-b from-primary/30 via-accent/30 to-primary/5 pointer-events-none" />
 
-              {stepsToRender.map((step, idx) => {
+              {stepsToRender.map((step) => {
                 const IconComponent = step.icon;
                 const isSelected = selectedStep === step.id;
                 return (
-                  <motion.div
+                  <motion.button
                     key={step.id}
-                    whileHover={{ scale: 1.02 }}
+                    type="button"
+                    aria-pressed={isSelected}
+                    aria-controls="pathway-step-details"
+                    whileHover={reduceMotion ? undefined : { scale: 1.02 }}
                     onClick={() => setSelectedStep(step.id)}
-                    className={`relative flex items-center gap-6 p-4 rounded-2xl border cursor-pointer transition-all ${
+                    className={`relative flex w-full items-center gap-6 p-4 rounded-2xl border text-left cursor-pointer transition-all ${
                       isSelected
                         ? "border-primary bg-primary/5 shadow-lg shadow-primary/5"
                         : "border-primary/5 bg-card/40 hover:border-primary/20"
@@ -232,7 +240,7 @@ const EcosystemVisualizer = () => {
                         <ArrowRight className="w-5 h-5 animate-pulse" />
                       </motion.div>
                     )}
-                  </motion.div>
+                  </motion.button>
                 );
               })}
             </div>
@@ -243,10 +251,13 @@ const EcosystemVisualizer = () => {
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentStepData.id}
-                initial={{ opacity: 0, y: 15 }}
+                id="pathway-step-details"
+                initial={reduceMotion ? false : { opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.4 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -15 }}
+                transition={{ duration: reduceMotion ? 0 : 0.4 }}
+                aria-live="polite"
+                aria-atomic="true"
               >
                 <Card className={`relative overflow-hidden border-primary/10 bg-gradient-to-br ${currentStepData.bgLight} to-background backdrop-blur-2xl rounded-[2.5rem]`}>
                   <div className={`absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r ${currentStepData.color}`} />
