@@ -17,13 +17,13 @@ const Services = () => {
     {
       id: "elcoders",
       title: "ELCODERS",
-      category: "Software development",
+      category: "Software development and AI research",
       description: "Custom software for web and mobile.",
-      details: "ELCODERS designs and builds digital products, business systems, automations and AI-enabled workflows.",
+      details: "ELCODERS designs and builds digital products, business systems, automations and AI-enabled workflows. ELCODERS also conducts AI research.",
       link: "https://elcoders-devs.vercel.app/",
       external: true,
       logo: elcodersLogo,
-      features: ["Web applications", "Mobile apps", "Automations", "AI workflows"]
+      features: ["Web applications", "Mobile apps", "Automations", "AI research"]
     },
     {
       id: "elaccess",
@@ -61,13 +61,13 @@ const Services = () => {
     {
       id: "nexel",
       title: "NEXEL",
-      category: "Research and community",
-      description: "AI research and product incubation.",
-      details: "NEXEL is EL VERSE's initiative for exploring AI, digital products and technology communities.",
+      category: "Social media app",
+      description: "Social media app launching in 2027.",
+      details: "NEXEL is EL VERSE's social media app, launching in 2027.",
       link: "/nexel",
       external: false,
       logo: nexelLogo,
-      features: ["AI research", "Product incubation", "Community projects", "Technology exploration"]
+      features: ["Social media", "Community", "Creators", "2027 launch"]
     }
   ];
 

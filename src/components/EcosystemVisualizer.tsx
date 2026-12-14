@@ -80,13 +80,13 @@ const EcosystemVisualizer = () => {
     {
       id: "nexel",
       title: "5. NEXEL",
-      subtitle: "Research and community",
-      desc: "Explore AI research, product incubation and technology community projects.",
+      subtitle: "Social media app",
+      desc: "NEXEL is EL VERSE's social media app, launching in 2027.",
       icon: MessageSquare,
       color: "from-primary to-accent",
       textColor: "text-primary",
       bgLight: "bg-primary/10",
-      metrics: "Research initiatives"
+      metrics: "Launching in 2027"
     }
   ];
 
@@ -116,13 +116,13 @@ const EcosystemVisualizer = () => {
     {
       id: "nexel",
       title: "3. NEXEL",
-      subtitle: "Research and incubation",
-      desc: "Explore AI research and digital product incubation through NEXEL.",
+      subtitle: "Social media app",
+      desc: "NEXEL is EL VERSE's social media app, launching in 2027.",
       icon: MessageSquare,
       color: "from-primary to-accent",
       textColor: "text-primary",
       bgLight: "bg-primary/10",
-      metrics: "Research initiatives"
+      metrics: "Launching in 2027"
     }
   ];
 

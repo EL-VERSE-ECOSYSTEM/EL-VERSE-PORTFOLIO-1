@@ -88,7 +88,7 @@ const Footer = () => {
                 { name: "EL ACCESS", url: "https://el-access.vercel.app/", isExternal: true },
                 { name: "ELITES", url: "https://elites-onboarding.vercel.app/", isExternal: true },
                 { name: "EL SPACE", url: "https://el-space.vercel.app/", isExternal: true },
-                { name: "NEXEL", url: "/nexel", isExternal: false, note: "Aug 2026" },
+                { name: "NEXEL", url: "/nexel", isExternal: false, note: "2027" },
                 { name: "Insights & Blog", url: "/blog", isExternal: false }
               ].map((link) => (
                 <li key={link.name}>

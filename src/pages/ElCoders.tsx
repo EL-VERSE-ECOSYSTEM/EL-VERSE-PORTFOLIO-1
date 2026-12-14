@@ -25,7 +25,8 @@ const ElCoders = () => {
     { title: "Bespoke Web Applications", desc: "React/TypeScript premium systems tailored for massive user onboarding and reliable digital scale-ups." },
     { title: "AI & Smart Automations", desc: "Automate core client management operations using modern language models and streamlined flowcharts." },
     { title: "Cloud Architecture & APIs", desc: "High-performance Serverless backend systems, robust API structures, and scale-tested security protocols." },
-    { title: "B2B Enterprise Software", desc: "Multi-tenant CRM systems, customized payment logic portals, and detailed administrative dashboards." }
+    { title: "B2B Enterprise Software", desc: "Multi-tenant CRM systems, customized payment logic portals, and detailed administrative dashboards." },
+    { title: "AI Research", desc: "ELCODERS conducts AI research." }
   ];
 
   return (

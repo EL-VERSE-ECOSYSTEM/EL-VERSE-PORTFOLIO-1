@@ -38,7 +38,7 @@ const Privacy = () => {
 
             <div className="p-6 md:p-8 rounded-3xl glass-panel-glow text-muted-foreground leading-relaxed text-sm md:text-base space-y-4">
               <p>
-                At <span className="text-foreground font-semibold">EL VERSE ECOSYSTEM</span> ("we", "our", or "us"), we prioritize the privacy and digital security of all individuals who access our ecosystem platforms, including <strong>ELCODERS</strong>, <strong>ELITES Academy</strong>, <strong>EL SPACE</strong>, <strong>EL ACCESS</strong>, and <strong>NEXEL Labs</strong>.
+                At <span className="text-foreground font-semibold">EL VERSE ECOSYSTEM</span> ("we", "our", or "us"), we prioritize the privacy and digital security of all individuals who access our ecosystem platforms, including <strong>ELCODERS</strong>, <strong>ELITES Academy</strong>, <strong>EL SPACE</strong>, <strong>EL ACCESS</strong>, and <strong>NEXEL</strong>.
               </p>
               <p>
                 This Privacy Policy explains how we collect, process, safeguard, and retain your personal information in compliance with the Nigeria Data Protection Act (NDPA), GDPR guidelines, and applicable international privacy frameworks.

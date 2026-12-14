@@ -7,6 +7,7 @@ import AnimatedBackground from "@/components/AnimatedBackground";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import { FluidSVGLoader } from "@/components/ui/FluidSVGLoader";
 import {
   Building2,
@@ -48,7 +49,7 @@ const ElAccess = () => {
     { name: "EL ACCESS", desc: "Premium Talent Placement Gateway", url: "https://el-access.vercel.app/", icon: Building2, badge: "Official App", color: "from-purple-500/20 to-pink-500/10 border-purple-500/30 text-purple-400" },
     { name: "ELITES", desc: "West Africa's Top Tech Academy", url: "https://elites-onboarding.vercel.app/", icon: GraduationCap, badge: "Onboarding Open", color: "from-green-500/20 to-emerald-500/10 border-green-500/30 text-green-400" },
     { name: "EL SPACE", desc: "Global Freelance Matchmaking Grid", url: "https://el-space.vercel.app/", icon: Network, badge: "Direct Matching", color: "from-orange-500/20 to-yellow-500/10 border-orange-500/30 text-orange-400" },
-    { name: "NEXEL", desc: "Advanced AI & Quantum Incubation R&D", url: "#", icon: Sparkles, badge: "August 2026 Launch", color: "from-rose-500/20 to-purple-500/10 border-rose-500/30 text-rose-400" }
+    { name: "NEXEL", desc: "Social media app launching in 2027", url: "/nexel", icon: Sparkles, badge: "Launching 2027", color: "from-blue-500/20 to-cyan-500/10 border-blue-500/30 text-blue-400" }
   ];
 
   const features = [
@@ -186,11 +187,8 @@ const ElAccess = () => {
 
                         <div className="mt-6 pt-4 border-t border-white/5">
                           {isNexel ? (
-                            <Button
-                              disabled
-                              className="w-full h-10 bg-white/5 text-muted-foreground text-xs font-bold uppercase tracking-wider rounded-lg"
-                            >
-                              Incubating System
+                            <Button asChild className="w-full h-10 bg-white/10 text-foreground text-xs font-bold uppercase tracking-wider rounded-lg">
+                              <Link to={arm.url}>Explore NEXEL</Link>
                             </Button>
                           ) : (
                             <Button
