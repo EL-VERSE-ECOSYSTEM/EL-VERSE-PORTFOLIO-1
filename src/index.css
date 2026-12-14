@@ -4,64 +4,65 @@
 
 @layer base {
   :root {
-    /* EL VERSE identity tokens — source palette expressed as HSL for Tailwind. */
+    /* EL VERSE palette — each swatch is centralized here and mapped to semantic roles. */
     --obsidian-plum: 270 21% 9%;       /* #17131D */
-    --royal-orchid: 267 36% 67%;       /* #A78BCB */
-    --mineral-jade: 155 35% 66%;       /* #8BC7AE */
+    --royal-violet: 267 36% 67%;      /* #A78BCB: Royal Violet */
+    --citrine: 49 59% 63%;            /* #D8C46A: Citrine */
     --porcelain: 36 29% 94%;           /* #F5F1EB */
-    --plum-graphite: 267 16% 16%;      /* #282230 */
-    --silver-lilac: 264 11% 72%;       /* #B7B0C1 */
+    --graphite-plum: 267 16% 16%;      /* #282230: Graphite Plum */
+    --lilac-mist: 264 11% 72%;        /* #B7B0C1: Lilac Mist */
     --light-border: 270 16% 88%;       /* #E3DDE6 */
-    --orchid-ink: 268 19% 39%;         /* accessible orchid on porcelain */
-    --jade-ink: 155 32% 31%;           /* accessible jade on porcelain */
+    --violet-ink: 268 19% 39%;        /* accessible violet ink on porcelain */
+    --violet-ink-deep: 268 24% 31%;
+    --citrine-ink: 47 64% 29%;        /* #79651B, accessible citrine on porcelain */
     --light-border-strong: 267 9% 48%; /* accessible control outline on porcelain */
     --background: var(--obsidian-plum);
     --foreground: 36 29% 94%;
-    --card: var(--plum-graphite);
+    --card: var(--graphite-plum);
     --card-foreground: 36 29% 94%;
-    --popover: var(--plum-graphite);
+    --popover: var(--graphite-plum);
     --popover-foreground: 36 29% 94%;
-    --primary: var(--royal-orchid);
+    --primary: var(--royal-violet);
     --primary-foreground: var(--obsidian-plum);
     --secondary: 267 13% 22%;
     --secondary-foreground: 36 29% 94%;
     --muted: 267 13% 19%;
-    --muted-foreground: var(--silver-lilac);
-    --accent: var(--mineral-jade);
+    --muted-foreground: var(--lilac-mist);
+    --accent: var(--citrine);
     --accent-foreground: var(--obsidian-plum);
     --destructive: 0 72% 52%;
     --destructive-foreground: 0 0% 100%;
     --border: 267 9% 42%;
     --input: 267 9% 42%;
-    --ring: var(--royal-orchid);
-    --gradient-primary: linear-gradient(118deg, hsl(var(--royal-orchid)), hsl(267 27% 52%));
-    --gradient-secondary: linear-gradient(145deg, hsl(var(--plum-graphite)), hsl(267 13% 19%));
-    --gradient-hero: linear-gradient(118deg, hsl(var(--obsidian-plum) / .98), hsl(var(--plum-graphite) / .94) 60%, hsl(var(--royal-orchid) / .10));
-    --gradient-accent: linear-gradient(118deg, hsl(var(--mineral-jade)), hsl(155 32% 58%));
-    --gradient-hover: linear-gradient(118deg, hsl(155 35% 70%), hsl(155 32% 58%));
-    --gradient-card: linear-gradient(145deg, hsl(var(--plum-graphite) / .98), hsl(267 13% 19% / .96));
-    --success: 155 35% 66%; --success-foreground: var(--obsidian-plum);
+    --ring: var(--royal-violet);
+    --gradient-primary: linear-gradient(118deg, hsl(var(--royal-violet)), hsl(267 27% 52%));
+    --gradient-secondary: linear-gradient(145deg, hsl(var(--graphite-plum)), hsl(267 13% 19%));
+    --gradient-hero: linear-gradient(118deg, hsl(var(--obsidian-plum) / .98), hsl(var(--graphite-plum) / .94) 60%, hsl(var(--royal-violet) / .10));
+    --gradient-accent: linear-gradient(118deg, hsl(var(--citrine)), hsl(47 58% 55%));
+    --gradient-hover: linear-gradient(118deg, hsl(49 59% 68%), hsl(47 58% 55%));
+    --gradient-card: linear-gradient(145deg, hsl(var(--graphite-plum) / .98), hsl(267 13% 19% / .96));
+    --success: 49 59% 63%; --success-foreground: var(--obsidian-plum);
     --warning: 38 72% 62%; --warning-foreground: var(--obsidian-plum);
-    --hover: var(--mineral-jade); --focus: var(--royal-orchid); --radius: .75rem;
+    --hover: var(--citrine); --focus: var(--royal-violet); --radius: .75rem;
     --sidebar-background: var(--obsidian-plum); --sidebar-foreground: 36 29% 94%;
-    --sidebar-primary: var(--royal-orchid); --sidebar-primary-foreground: var(--obsidian-plum);
+    --sidebar-primary: var(--royal-violet); --sidebar-primary-foreground: var(--obsidian-plum);
     --sidebar-accent: 267 13% 22%; --sidebar-accent-foreground: 36 29% 94%;
-    --sidebar-border: 267 9% 42%; --sidebar-ring: var(--royal-orchid);
+    --sidebar-border: 267 9% 42%; --sidebar-ring: var(--royal-violet);
   }
   .surface-light {
     --background: var(--porcelain); --foreground: 270 21% 9%;
     --card: 0 0% 100%; --card-foreground: 270 21% 9%;
     --popover: 0 0% 100%; --popover-foreground: 270 21% 9%;
-    --primary: var(--orchid-ink); --primary-foreground: 36 29% 94%;
+    --primary: var(--violet-ink); --primary-foreground: 36 29% 94%;
     --secondary: 36 24% 89%; --secondary-foreground: 270 21% 9%;
     --muted: 36 24% 89%; --muted-foreground: 267 9% 34%;
-    --accent: var(--jade-ink); --accent-foreground: 0 0% 100%;
-    --border: var(--light-border-strong); --input: var(--light-border-strong); --ring: var(--orchid-ink);
+    --accent: var(--citrine-ink); --accent-foreground: 0 0% 100%;
+    --border: var(--light-border-strong); --input: var(--light-border-strong); --ring: var(--violet-ink);
   }
   * { @apply border-border; }
   html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
   body { @apply bg-background text-foreground; overflow-x: hidden; }
-  ::selection { background: hsl(var(--royal-orchid) / .38); color: hsl(var(--foreground)); }
+  ::selection { background: hsl(var(--citrine)); color: hsl(var(--obsidian-plum)); }
   :focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: 3px; }
   ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-track { background: hsl(var(--background)); }
@@ -70,7 +71,11 @@
 }
 
 .glass-panel-glow { background: hsl(var(--card) / .94); backdrop-filter: blur(12px); border: 1px solid hsl(var(--primary) / .2); box-shadow: 0 20px 60px -30px rgba(0,0,0,.28); }
-.hero-ambient { background: radial-gradient(ellipse at 82% 35%, hsl(var(--royal-orchid) / .15), transparent 32%), radial-gradient(ellipse at 88% 72%, hsl(var(--mineral-jade) / .055), transparent 28%), linear-gradient(145deg, hsl(var(--background)), hsl(var(--card))); }
+.surface-light { color: hsl(var(--foreground)); background-color: hsl(var(--background)); transition: color 220ms ease, background-color 220ms ease; }
+.surface-dark { color: hsl(var(--foreground)); background-color: hsl(var(--background)); }
+:where(a, button, [role="button"], input, textarea, select) { transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 220ms ease, transform 220ms cubic-bezier(.2,.75,.25,1); }
+button:not(:disabled):active, [role="button"]:active { transform: scale(.985); }
+.hero-ambient { background: radial-gradient(ellipse at 82% 35%, hsl(var(--royal-violet) / .15), transparent 32%), radial-gradient(ellipse at 88% 72%, hsl(var(--citrine) / .035), transparent 28%), linear-gradient(145deg, hsl(var(--background)), hsl(var(--card))); }
 .hero-gradient-text { background-size: 100% 100%; }
 .service-card { transition: transform 260ms ease, border-color 260ms ease, background-color 260ms ease, box-shadow 260ms ease; }
 .service-card img { transition: transform 320ms cubic-bezier(.2,.75,.25,1); }
@@ -86,7 +91,7 @@
 .footer-big-brand-stage { overflow: hidden; margin-bottom: 2.5rem; border-bottom: 1px solid hsl(var(--border) / .68); padding: .15rem 0 1.7rem; }
 .footer-big-brand { display: flex; justify-content: center; overflow: visible; font-size: clamp(4.2rem, 15vw, 12rem); font-weight: 950; letter-spacing: -.095em; line-height: .86; white-space: nowrap; }
 .footer-big-brand.is-visible { animation: footer-big-glow 8s ease-in-out infinite; }
-.footer-big-brand-letter { display: inline-block; color: transparent; background: linear-gradient(105deg, hsl(var(--royal-orchid)), hsl(var(--mineral-jade)) 38%, hsl(var(--porcelain)) 50%, hsl(var(--royal-orchid)) 62%); background-size: 260% 100%; background-position: 100% 50%; background-clip: text; -webkit-background-clip: text; opacity: 0; transform: translateY(.22em); }
+.footer-big-brand-letter { display: inline-block; color: transparent; background: linear-gradient(105deg, hsl(var(--royal-violet)), hsl(var(--citrine)) 38%, hsl(var(--porcelain)) 50%, hsl(var(--royal-violet)) 62%); background-size: 260% 100%; background-position: 100% 50%; background-clip: text; -webkit-background-clip: text; opacity: 0; transform: translateY(.22em); }
 .footer-big-brand.is-visible .footer-big-brand-letter { animation: footer-letter-reveal .72s cubic-bezier(.2,.75,.25,1) both, footer-big-sweep 9s ease-in-out 1s infinite; }
 .footer-big-brand-letter:nth-child(1) { animation-delay: 0ms; }
 .footer-big-brand-letter:nth-child(2) { animation-delay: 65ms; }
@@ -100,7 +105,7 @@
 @keyframes footer-big-glow { 0%, 100% { filter: drop-shadow(0 0 8px hsl(var(--primary) / .08)); } 50% { filter: drop-shadow(0 0 25px hsl(var(--primary) / .22)); } }
 @keyframes footer-letter-reveal { to { opacity: 1; transform: translateY(0); } }
 
-/* Shared palette roles: orchid is the parent identity; jade marks actions. */
+/* Shared palette roles: Royal Violet expresses the brand; Citrine marks actions. */
 #root { isolation: isolate; }
 main > section { scroll-margin-top: 5.5rem; }
 main > section:not(:first-child) { border-top: 1px solid hsl(var(--border) / .34); }
@@ -126,7 +131,7 @@ main p { text-wrap: pretty; }
 .platform-row li { display: flex; min-width: clamp(135px, 14vw, 185px); height: 58px; align-items: center; justify-content: center; }
 .platform-wordmark { display: inline-flex; align-items: center; gap: .55rem; color: hsl(var(--foreground) / .88); font-size: clamp(1rem, 1.4vw, 1.3rem); font-weight: 700; letter-spacing: -.035em; white-space: nowrap; transition: color 180ms ease, opacity 180ms ease; }
 .platform-wordmark img { display: block; width: 1.6rem; height: 1.6rem; flex: 0 0 auto; object-fit: contain; }
-.nexel-hero-ground { background: radial-gradient(ellipse at 76% 40%, hsl(var(--royal-orchid) / .12), transparent 32%), radial-gradient(ellipse at 50% 100%, hsl(var(--mineral-jade) / .055), transparent 45%); }
+.nexel-hero-ground { background: radial-gradient(ellipse at 76% 40%, hsl(var(--royal-violet) / .12), transparent 32%), radial-gradient(ellipse at 50% 100%, hsl(var(--citrine) / .035), transparent 45%); }
 .platform-marquee:hover .platform-track, .platform-marquee:focus-within .platform-track, .platform-marquee:active .platform-track { animation-play-state: paused; }
 .platform-marquee li:hover .platform-wordmark { color: white; }
 .platform-google { font-weight: 600; letter-spacing: -.06em; }
@@ -182,13 +187,13 @@ main p { text-wrap: pretty; }
 
 .ecosystem-section { background: radial-gradient(ellipse at 50% 28%, hsl(var(--primary) / .055), transparent 47%), hsl(var(--background)); }
 .ecosystem-section.surface-light { background: hsl(var(--porcelain)); }
-.ecosystem-section.surface-light .ecosystem-map-layout { --background: var(--obsidian-plum); --foreground: 36 29% 94%; --card: var(--plum-graphite); --card-foreground: 36 29% 94%; --muted-foreground: var(--silver-lilac); --border: 267 9% 42%; --primary: var(--royal-orchid); --accent: var(--mineral-jade); color: hsl(var(--foreground)); border: 1px solid hsl(var(--light-border) / .12); border-radius: 1.8rem; background: radial-gradient(ellipse at 42% 18%, hsl(var(--royal-orchid) / .08), transparent 42%), hsl(var(--obsidian-plum)); padding: clamp(1.2rem, 3vw, 2.8rem); }
-.surface-light .text-primary { color: hsl(var(--orchid-ink)); }
-.surface-light .bg-gradient-primary.bg-clip-text { background-image: linear-gradient(118deg, #6d587f, #584469); }
+.ecosystem-section.surface-light .ecosystem-map-layout { --background: var(--obsidian-plum); --foreground: 36 29% 94%; --card: var(--graphite-plum); --card-foreground: 36 29% 94%; --muted-foreground: var(--lilac-mist); --border: 267 9% 42%; --primary: var(--royal-violet); --accent: var(--citrine); color: hsl(var(--foreground)); border: 1px solid hsl(var(--light-border) / .12); border-radius: 1.8rem; background: radial-gradient(ellipse at 42% 18%, hsl(var(--royal-violet) / .08), transparent 42%), hsl(var(--obsidian-plum)); padding: clamp(1.2rem, 3vw, 2.8rem); }
+.surface-light .text-primary { color: hsl(var(--violet-ink)); }
+.surface-light .bg-gradient-primary.bg-clip-text { background-image: linear-gradient(118deg, hsl(var(--violet-ink)), hsl(var(--violet-ink-deep))); }
 .surface-light .ecosystem-capability { border-color: hsl(var(--light-border-strong)); }
 .surface-light .platform-marquee { border-color: hsl(var(--light-border-strong)); }
 .surface-light .platform-wordmark { color: hsl(var(--foreground) / .88); }
-.surface-light .platform-marquee li:hover .platform-wordmark { color: hsl(var(--orchid-ink)); }
+.surface-light .platform-marquee li:hover .platform-wordmark { color: hsl(var(--violet-ink)); }
 .surface-light input, .surface-light textarea { border-color: hsl(var(--light-border-strong)); background-color: hsl(0 0% 100% / .78); }
 .ecosystem-map-layout { align-items: center; }
 .ecosystem-orbit-map { position: relative; width: min(100%, 700px); aspect-ratio: 1.25; margin-inline: auto; }
@@ -200,10 +205,10 @@ main p { text-wrap: pretty; }
 .ecosystem-core-overline { margin-bottom: .45rem; color: hsl(var(--muted-foreground)); font-size: .58rem; letter-spacing: .08em; }
 .ecosystem-core-name { color: hsl(var(--foreground)); font-size: 1.38rem; font-weight: 900; letter-spacing: -.06em; }
 .ecosystem-core-label { margin-top: .15rem; color: hsl(var(--accent)); font-size: .58rem; font-weight: 800; letter-spacing: .22em; }
-.ecosystem-map-node { position: absolute; display: flex; width: 13rem; min-height: 4.55rem; align-items: center; gap: .7rem; border: 1px solid hsl(var(--border) / .9); border-radius: 1rem; background: hsl(var(--card) / .93); padding: .68rem .75rem; color: hsl(var(--foreground)); text-align: left; box-shadow: 0 14px 35px hsl(var(--obsidian-plum) / .32); cursor: pointer; transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+.ecosystem-map-node { position: absolute; display: flex; width: 13rem; min-height: 4.55rem; align-items: center; gap: .7rem; border: 1px solid hsl(var(--border) / .9); border-radius: 1rem; background: hsl(var(--card) / .93); padding: .68rem .75rem; color: hsl(var(--foreground)); text-align: left; box-shadow: 0 14px 35px hsl(var(--obsidian-plum) / .32); cursor: pointer; transition: border-color 220ms cubic-bezier(.2,.75,.25,1), background-color 220ms ease, box-shadow 260ms ease, transform 220ms cubic-bezier(.2,.75,.25,1); }
 .ecosystem-map-node:hover { transform: translateY(-2px); border-color: hsl(var(--primary) / .45); }
 .ecosystem-map-node:focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: 3px; }
-.ecosystem-map-node.is-active { border-color: hsl(var(--primary) / .68); background: linear-gradient(125deg, hsl(var(--primary) / .16), hsl(var(--card) / .96) 68%); box-shadow: 0 0 0 1px hsl(var(--primary) / .18), 0 18px 42px hsl(var(--primary) / .12); }
+.ecosystem-map-node.is-active { border-color: hsl(var(--citrine) / .78); background: linear-gradient(125deg, hsl(var(--royal-violet) / .16), hsl(var(--card) / .96) 68%); box-shadow: 0 0 0 1px hsl(var(--royal-violet) / .22), 0 18px 42px hsl(var(--royal-violet) / .12); }
 .ecosystem-node-mark { display: grid; width: 2.65rem; height: 2.65rem; flex: 0 0 auto; place-items: center; overflow: hidden; border: 1px solid hsl(var(--border)); border-radius: .68rem; background: white; padding: .16rem; }
 .ecosystem-node-mark img { width: 100%; height: 100%; border-radius: .45rem; object-fit: contain; }
 .ecosystem-node-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: .18rem; }
